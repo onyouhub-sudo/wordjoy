@@ -3,19 +3,79 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>好字在 WordJoy — 雜誌感長文與金句圖卡生成器</title>
-  <meta name="description" content="免登入、純瀏覽器本地運算，10 秒將長文與讀書金句轉換為 9 種高質感雜誌與手帳圖卡。" />
-  <meta property="og:title" content="好字在 WordJoy — 雜誌感長文與金句圖卡生成器" />
-  <meta property="og:description" content="免登入、免設計基礎，貼上文字 10 秒生成精裝書頁、點陣手帳、雜誌專訪等 9 種高質感社群圖卡。" />
+  <title>好字在 WordJoy｜10 秒把純文字變成高質感圖卡</title>
+  <meta name="description" content="免登入、開啟即用！內建 9 款手帳與紙張排版風格、螢光劃重點與高解析 PNG 下載。" />
+
+  <!-- Browser Tab Favicon (Inline SVG Data-URI + Dynamic 64x64 PNG Apple Touch / Fallback Icon) -->
+  <link id="favicon-svg" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2318181B'/%3E%3Cpath d='M26.4 16.5C21.6 17.9 18.4 21.9 18.4 26.9C18.4 30.4 20.8 32.8 24.0 32.8C26.9 32.8 29.1 30.7 29.1 27.7C29.1 25.1 27.2 23.2 24.5 23.2C23.7 23.2 22.9 23.5 22.4 23.7C22.9 21.1 24.8 18.9 27.5 17.9L26.4 16.5Z' fill='%23FDE047'/%3E%3Cpath d='M42.9 16.5C38.1 17.9 34.9 21.9 34.9 26.9C34.9 30.4 37.3 32.8 40.5 32.8C43.4 32.8 45.6 30.7 45.6 27.7C45.6 25.1 43.7 23.2 41.0 23.2C40.2 23.2 39.4 23.5 38.9 23.7C39.4 21.1 41.3 18.9 44.0 17.9L42.9 16.5Z' fill='%23FDE047'/%3E%3Cpath d='M16.8 41.1C25.3 47.7 38.1 46.9 47.2 38.1' stroke='%23FDE047' stroke-width='6.5' stroke-linecap='round' fill='none'/%3E%3C/svg%3E" />
+  <script>
+    (function initBrandIcons() {
+      try {
+        const svgMarkup = `<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+          <rect width="64" height="64" rx="14" fill="#18181B"/>
+          <path d="M26.4 16.5C21.6 17.9 18.4 21.9 18.4 26.9C18.4 30.4 20.8 32.8 24.0 32.8C26.9 32.8 29.1 30.7 29.1 27.7C29.1 25.1 27.2 23.2 24.5 23.2C23.7 23.2 22.9 23.5 22.4 23.7C22.9 21.1 24.8 18.9 27.5 17.9L26.4 16.5Z" fill="#FDE047"/>
+          <path d="M42.9 16.5C38.1 17.9 34.9 21.9 34.9 26.9C34.9 30.4 37.3 32.8 40.5 32.8C43.4 32.8 45.6 30.7 45.6 27.7C45.6 25.1 43.7 23.2 41.0 23.2C40.2 23.2 39.4 23.5 38.9 23.7C39.4 21.1 41.3 18.9 44.0 17.9L42.9 16.5Z" fill="#FDE047"/>
+          <path d="M16.8 41.1C25.3 47.7 38.1 46.9 47.2 38.1" stroke="#FDE047" stroke-width="6.5" stroke-linecap="round" fill="none"/>
+        </svg>`;
+        const img = new Image();
+        img.onload = function () {
+          const canvas = document.createElement('canvas');
+          canvas.width = 64;
+          canvas.height = 64;
+          const ctx = canvas.getContext('2d');
+          if (!ctx) return;
+          ctx.drawImage(img, 0, 0, 64, 64);
+          const pngUrl = canvas.toDataURL('image/png');
+
+          let appleLink = document.getElementById('favicon-apple');
+          if (!appleLink) {
+            appleLink = document.createElement('link');
+            appleLink.id = 'favicon-apple';
+            appleLink.rel = 'apple-touch-icon';
+            document.head.appendChild(appleLink);
+          }
+          appleLink.href = pngUrl;
+
+          let pngLink = document.getElementById('favicon-png');
+          if (!pngLink) {
+            pngLink = document.createElement('link');
+            pngLink.id = 'favicon-png';
+            pngLink.rel = 'alternate icon';
+            pngLink.type = 'image/png';
+            document.head.appendChild(pngLink);
+          }
+          pngLink.href = pngUrl;
+        };
+        img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgMarkup);
+      } catch (e) {}
+    })();
+  </script>
+
+  <!-- Open Graph & Twitter Card Meta Tags (GitHub Pages: onyouhub-sudo/wordjoy) -->
   <meta property="og:type" content="website" />
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Noto Serif TC, Noto Sans TC, JetBrains Mono, Playfair Display -->
+  <meta property="og:site_name" content="好字在 WordJoy" />
+  <meta property="og:title" content="好字在 WordJoy｜10 秒把純文字變成高質感圖卡" />
+  <meta property="og:description" content="免登入、開啟即用！內建 9 款手帳與紙張排版風格、螢光劃重點與高解析 PNG 下載。" />
+  <meta property="og:url" content="https://onyouhub-sudo.github.io/wordjoy/" />
+  <meta property="og:image" content="https://onyouhub-sudo.github.io/wordjoy/og-image.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="好字在 WordJoy｜10 秒把純文字變成高質感圖卡" />
+  <meta name="twitter:description" content="免登入、開啟即用！內建 9 款手帳與紙張排版風格、螢光劃重點與高解析 PNG 下載。" />
+  <meta name="twitter:image" content="https://onyouhub-sudo.github.io/wordjoy/og-image.png" />
+
+  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
-  <!-- html-to-image CDN for crisp 2x/3x PNG export -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/html-to-image/1.11.11/html-to-image.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@400;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- html2canvas CDN for high-resolution PNG export -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 
   <script>
     tailwind.config = {
@@ -24,14 +84,13 @@
           fontFamily: {
             sans: ['"Noto Sans TC"', 'sans-serif'],
             serif: ['"Noto Serif TC"', 'serif'],
-            display: ['"Playfair Display"', '"Noto Serif TC"', 'serif'],
             mono: ['"JetBrains Mono"', '"Noto Sans TC"', 'monospace'],
           },
           colors: {
             editorial: {
               bg: '#F4F3EF',
               panel: '#FFFFFF',
-              ink: '#1C1B19',
+              ink: '#18181B',
               muted: '#6E6B64',
               border: '#E5E2DA',
               accent: '#B85D3B',
@@ -42,152 +101,180 @@
     };
   </script>
 
-  <style id="wordjoy-custom-styles">
-    /* 基礎編輯室排版細節 */
+  <style>
     body {
       font-family: 'Noto Sans TC', sans-serif;
       background-color: #F4F3EF;
-      color: #1C1B19;
+      color: #18181B;
       -webkit-font-smoothing: antialiased;
     }
 
-    /* 1. 精裝書頁紙張紋理背景 */
-    .paper-texture {
+    /* 1. 精裝書頁紙張紋理 */
+    .style-book {
       background-color: #FAF7F2;
-      background-image: 
+      background-image:
         radial-gradient(rgba(160, 145, 120, 0.08) 1px, transparent 0),
         radial-gradient(rgba(120, 105, 85, 0.05) 1px, transparent 0);
       background-size: 20px 20px;
       background-position: 0 0, 10px 10px;
     }
 
-    /* 3. 點陣手帳紙風 (Dotted Bullet Journal)：極細針點、寬間距與低透明度避免干擾文字 */
-    .dotted-journal-paper {
-      background-color: #FAF7F0;
-      background-image: radial-gradient(rgba(145, 135, 120, 0.28) 0.8px, transparent 0.8px);
-      background-size: 22px 22px;
-      background-position: 11px 11px;
+    /* 3. 點陣手帳紙風 (Dotted Bullet Journal)：輕盈暖米白底與低對比微細圓點 */
+    .style-dot {
+      background-color: #FAF8F3;
+      background-image: radial-gradient(rgba(168, 160, 145, 0.28) 1.15px, transparent 1.15px);
+      background-size: 18px 18px;
+      background-position: 9px 9px;
     }
 
-    /* 6. 熱感應紙微紋理 */
-    .receipt-paper {
-      background-color: #F8F8F6;
-      background-image: linear-gradient(to bottom, rgba(0,0,0,0.015) 50%, transparent 50%);
+    /* 6. 熱感應小票微紋理 */
+    .style-receipt-paper {
+      background-color: #F9F9F8;
+      background-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.015) 50%, transparent 50%);
       background-size: 100% 4px;
     }
 
-    /* 8. 迴紋針方格便箋 (Paperclip Cream Grid Notepad)：極淺象牙白紙底與微淡細方格線 */
-    .handgrid-paper {
+    /* 7. 手寫橫線信箋底紋 */
+    .style-letter {
+      background-color: #FCF9F2;
+      background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 27px,
+        rgba(180, 165, 145, 0.28) 28px
+      );
+    }
+
+    /* 8. 迴紋針方格便箋內頁：極淺暖象牙白紙底與 8% 透明度 24px 方格線 */
+    .style-paperclip-memo {
       background-color: #FFFEFA;
       background-image:
-        linear-gradient(to right, rgba(180, 164, 136, 0.08) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(180, 164, 136, 0.08) 1px, transparent 1px);
+        linear-gradient(to right, rgba(160, 145, 120, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(160, 145, 120, 0.08) 1px, transparent 1px);
       background-size: 24px 24px;
       background-position: 12px 12px;
     }
 
-    /* 9. 日式方眼手帳 5mm 細方格線 */
-    .techo-grid-paper {
-      background-color: #FFFDF7;
+    /* 9. 日式方格手帳外層純色暖米灰底框 (#EFECE6 無點點) 與內層 22px 細方格紙 */
+    .style-grid-outer {
+      background-color: #EFECE6;
+      padding: 14px;
+    }
+    .style-grid-sheet {
+      background-color: #FAF9F5;
       background-image:
-        linear-gradient(to right, rgba(140, 155, 165, 0.16) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(140, 155, 165, 0.16) 1px, transparent 1px);
-      background-size: 18px 18px;
+        linear-gradient(to right, rgba(0, 0, 0, 0.055) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 0, 0, 0.055) 1px, transparent 1px);
+      background-size: 22px 22px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+    }
+    .style-grid-washi {
+      width: 96px;
+      height: 22px;
+      background-color: #E8D6B5;
+      background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(255, 255, 255, 0.28) 0px,
+        rgba(255, 255, 255, 0.28) 4px,
+        transparent 4px,
+        transparent 8px
+      );
+      box-shadow: 0 2px 5px rgba(85, 70, 45, 0.14);
+      transform: translateX(-50%) rotate(-2deg);
     }
 
-    /* 各風格專屬重點螢光劃線樣式 */
+    /* 各風格專屬螢光重點標記樣式 */
     .hl-book {
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0) 42%, rgba(250, 214, 105, 0.7) 42%, rgba(250, 214, 105, 0.7) 92%, rgba(255, 255, 255, 0) 92%);
+      background: linear-gradient(180deg, transparent 44%, rgba(250, 214, 105, 0.72) 44%, rgba(250, 214, 105, 0.72) 92%, transparent 92%);
       padding: 0 3px;
       border-radius: 2px;
       font-weight: 600;
-      color: #1A1815;
+      color: #18181B;
     }
     .hl-dark {
-      background: linear-gradient(180deg, transparent 52%, rgba(56, 189, 248, 0.3) 52%);
-      border-bottom: 2px solid #38BDF8;
+      background: linear-gradient(180deg, transparent 48%, rgba(251, 191, 36, 0.34) 48%, rgba(251, 191, 36, 0.34) 92%, transparent 92%);
+      border-bottom: 1.5px solid #FBBF24;
       padding: 0 3px;
-      color: #E0F2FE;
+      color: #FEF3C7;
       font-weight: 600;
     }
-    .hl-dotted {
-      background: linear-gradient(180deg, transparent 48%, rgba(251, 182, 116, 0.48) 48%, rgba(251, 182, 116, 0.48) 90%, transparent 90%);
-      border-bottom: 1.5px solid #D97706;
+    .hl-dot {
+      background: rgba(246, 206, 162, 0.72);
+      border-bottom: 2px solid rgba(217, 155, 102, 0.78);
       padding: 0 3px;
       border-radius: 2px;
-      color: #26231F;
       font-weight: 600;
+      color: #1F1C19;
     }
-    .hl-sticky {
-      background-color: rgba(251, 146, 60, 0.34);
-      border-bottom: 2px solid #EA580C;
+    .hl-note {
+      background-color: rgba(251, 146, 60, 0.3);
+      border-bottom: 2px solid #D97706;
       padding: 0 4px;
       border-radius: 3px;
-      font-weight: 700;
-      color: #292524;
+      font-weight: 600;
+      color: #3E2723;
     }
-    .hl-interview {
-      background: linear-gradient(180deg, transparent 50%, rgba(217, 119, 6, 0.25) 50%);
-      border-bottom: 2px solid #D97706;
+    .hl-magazine {
+      background: linear-gradient(180deg, transparent 48%, rgba(184, 93, 59, 0.24) 48%, rgba(184, 93, 59, 0.24) 92%, transparent 92%);
+      border-bottom: 2px solid #B85D3B;
       padding: 0 3px;
       font-weight: 600;
-      color: #1C1917;
+      color: #18181B;
     }
+    /* 熱感應小票專屬亮螢光黃畫線 */
     .hl-receipt {
-      background-color: #9A3412;
-      color: #FFF7ED;
-      padding: 1px 5px;
+      background: rgba(255, 243, 56, 0.82);
+      border-bottom: 2px solid #E5D100;
+      color: #111111;
+      padding: 0 3px;
       border-radius: 2px;
       font-weight: 600;
     }
+    /* 手寫橫線信箋專屬暖陶土琥珀畫線 */
     .hl-letter {
-      background: linear-gradient(180deg, transparent 54%, rgba(184, 93, 59, 0.24) 54%);
+      background: linear-gradient(180deg, transparent 52%, rgba(184, 93, 59, 0.24) 52%);
       border-bottom: 1.5px solid #B85D3B;
       padding: 0 3px;
       font-weight: 600;
       color: #2C221E;
     }
-    .hl-handgrid {
-      background: linear-gradient(180deg, transparent 48%, rgba(245, 198, 105, 0.48) 48%, rgba(245, 198, 105, 0.48) 92%, transparent 92%);
+    .hl-paperclip {
+      background: linear-gradient(180deg, transparent 46%, rgba(245, 198, 105, 0.5) 46%, rgba(245, 198, 105, 0.5) 92%, transparent 92%);
       border-bottom: 1.5px solid #C88A2E;
       padding: 0 4px;
       border-radius: 2px;
       font-weight: 600;
-      color: #26221C;
+      color: #181614;
     }
-    .hl-techo {
-      background: linear-gradient(180deg, transparent 62%, rgba(244, 63, 94, 0.32) 62%);
-      border-bottom: 2px solid #F43F5E;
-      padding: 0 3px;
+    /* 日式方格手帳專屬珊瑚粉半透明畫線 */
+    .hl-grid {
+      background: rgba(244, 114, 128, 0.35);
+      border-bottom: 2.5px solid #E07A82;
+      padding: 1px 2px;
       font-weight: 600;
-      color: #1F2937;
+      color: #1E1C1A;
     }
 
-    /* 日式和紙膠帶微半透明質感 */
-    .washi-tape {
-      background-color: rgba(226, 184, 135, 0.72);
-      background-image: repeating-linear-gradient(
-        45deg,
-        rgba(255, 255, 255, 0.25) 0px,
-        rgba(255, 255, 255, 0.25) 4px,
-        transparent 4px,
-        transparent 8px
-      );
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
-    }
-
-    /* 手寫橫線信箋底紋 */
-    .letter-ruled-paper {
-      background-color: #FCF9F2;
-      background-image: repeating-linear-gradient(
+    /* PRO 預覽半透明毛玻璃漸層鎖定遮罩（精準從第 2 行文字下方開始起霧，透出下方版面與紙紋） */
+    #pro-frosted-lock {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 25;
+      background: linear-gradient(
         to bottom,
-        transparent 0px,
-        transparent 29px,
-        rgba(180, 165, 145, 0.26) 30px
+        rgba(255, 253, 249, 0.04) 0%,
+        rgba(255, 253, 249, 0.42) 18%,
+        rgba(255, 253, 249, 0.62) 55%,
+        rgba(255, 253, 249, 0.74) 100%
       );
+      backdrop-filter: blur(3.5px);
+      -webkit-backdrop-filter: blur(3.5px);
+      cursor: pointer;
     }
 
-    /* 畫布預覽區棋盤格底襯 */
+    /* 畫布預覽區點陣背景 */
     .canvas-stage-bg {
       background-color: #EAE8E1;
       background-image: radial-gradient(#CFCBC0 1px, transparent 1px);
@@ -208,58 +295,61 @@
 
   <!-- 頂部導覽列 -->
   <header class="bg-white/95 backdrop-blur-md border-b border-editorial-border sticky top-0 z-30">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between">
-      <div class="flex items-center gap-2.5">
-        <div class="w-8 h-8 rounded-xl bg-editorial-ink flex items-center justify-center shadow-xs shrink-0" aria-label="好字在 WordJoy Logo">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-2">
+      <!-- 左側品牌標誌 (無 BETA 標籤；2.5 秒內連點 5 下切換隱藏開發者模式) -->
+      <div class="flex items-center gap-2.5 min-w-0">
+        <button type="button" id="logo-secret-btn" onclick="handleSecretLogoClick()" class="w-8 h-8 rounded-[10px] bg-[#18181B] flex items-center justify-center shadow-xs shrink-0 active:scale-95 transition-transform" aria-label="好字在 WordJoy Logo">
           <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M9.9 6.2C8.1 6.7 6.9 8.2 6.9 10.1C6.9 11.4 7.8 12.3 9.0 12.3C10.1 12.3 10.9 11.5 10.9 10.4C10.9 9.4 10.2 8.7 9.2 8.7C8.9 8.7 8.6 8.8 8.4 8.9C8.6 7.9 9.3 7.1 10.3 6.7L9.9 6.2Z" fill="#FAF7F2" />
-            <path d="M16.1 6.2C14.3 6.7 13.1 8.2 13.1 10.1C13.1 11.4 14.0 12.3 15.2 12.3C16.3 12.3 17.1 11.5 17.1 10.4C17.1 9.4 16.4 8.7 15.4 8.7C15.1 8.7 14.8 8.8 14.6 8.9C14.8 7.9 15.5 7.1 16.5 6.7L16.1 6.2Z" fill="#FAF7F2" />
+            <path d="M9.9 6.2C8.1 6.7 6.9 8.2 6.9 10.1C6.9 11.4 7.8 12.3 9.0 12.3C10.1 12.3 10.9 11.5 10.9 10.4C10.9 9.4 10.2 8.7 9.2 8.7C8.9 8.7 8.6 8.8 8.4 8.9C8.6 7.9 9.3 7.1 10.3 6.7L9.9 6.2Z" fill="#FDE047" />
+            <path d="M16.1 6.2C14.3 6.7 13.1 8.2 13.1 10.1C13.1 11.4 14.0 12.3 15.2 12.3C16.3 12.3 17.1 11.5 17.1 10.4C17.1 9.4 16.4 8.7 15.4 8.7C15.1 8.7 14.8 8.8 14.6 8.9C14.8 7.9 15.5 7.1 16.5 6.7L16.1 6.2Z" fill="#FDE047" />
             <path d="M6.3 15.4C9.5 17.9 14.3 17.6 17.7 14.3" stroke="#FDE047" stroke-width="2.6" stroke-linecap="round" />
           </svg>
-        </div>
-        <div>
-          <div class="flex items-center gap-2">
-            <span class="font-serif font-bold text-base tracking-tight text-editorial-ink">好字在 <span class="font-display italic font-semibold text-stone-600">WordJoy</span></span>
-            <span class="hidden sm:inline-block text-[10px] font-mono px-1.5 py-0.5 rounded bg-stone-100 text-stone-500">BETA</span>
-          </div>
-        </div>
+        </button>
+        <span class="font-serif font-bold text-base tracking-tight text-editorial-ink truncate">
+          好字在 <span class="font-sans font-semibold text-stone-600">WordJoy</span>
+        </span>
       </div>
 
-      <!-- 右側功能按鈕列：一鍵下載網頁原始碼 + Pro 單次買斷互動切換鈕 -->
-      <div class="flex items-center gap-2 sm:gap-2.5">
-        <button type="button" data-dev-only="true" onclick="downloadSourceHTML()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold transition-all border border-editorial-ink bg-editorial-ink text-white hover:bg-stone-800 shadow-2xs" title="下載整理好的完整 index.html 網頁檔">
-          <svg class="w-3.5 h-3.5 text-yellow-300" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-          </svg>
-          <span>下載網頁檔 <span class="hidden sm:inline font-mono text-[11px] text-stone-300">(index.html)</span></span>
-        </button>
+      <!-- 右側功能列 -->
+      <div class="flex items-center gap-2 shrink-0">
+        <!-- 隱藏開發者工具列（預設 hidden，僅在網址帶 ?dev=1 或連點 Logo 5 下時顯示） -->
+        <div id="dev-toolbar" style="display: none;" class="items-center gap-1.5 sm:gap-2">
+          <button type="button" onclick="downloadCleanHTML()" class="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-semibold transition-all border border-editorial-ink bg-editorial-ink text-white hover:bg-stone-800 shadow-2xs" title="匯出乾淨正式版 index.html">
+            <svg class="w-3.5 h-3.5 text-yellow-300" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+            </svg>
+            <span>下載網頁檔 <span class="hidden md:inline font-mono text-[11px] text-stone-300">(index.html)</span></span>
+          </button>
 
-        <button id="pro-status-btn" type="button" onclick="toggleProState()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold transition-all border border-amber-300 bg-amber-50 text-amber-900 hover:bg-amber-100 shadow-2xs">
-          <svg class="w-3.5 h-3.5 text-amber-600" fill="currentColor" viewBox="0 0 20 20">
-            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
-          </svg>
-          <span id="pro-badge-label">模擬 Pro 單次買斷解鎖 (NT$99)</span>
+          <button type="button" onclick="toggleDevProState()" class="px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-mono font-semibold border border-sky-300 bg-sky-50 text-sky-900 hover:bg-sky-100 transition">
+            測試：Free / Pro 切換
+          </button>
+        </div>
+
+        <!-- 一般訪客可見的 Pro 領碼/已解鎖膠囊按鈕 -->
+        <button id="header-pro-btn" type="button" onclick="handleHeaderProClick()" class="flex items-center gap-1.5 px-3 sm:px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all border border-amber-300 bg-amber-50 text-amber-950 hover:bg-amber-100 shadow-2xs">
+          <span id="header-pro-label">🎁 免費領取 Pro 解鎖碼</span>
         </button>
       </div>
     </div>
   </header>
 
-  <!-- 主工作區：桌面版左側 420px 控制面板 + 右側即時預覽畫布 -->
+  <!-- 主工作區：左側控制面板 + 右側即時預覽畫布 -->
   <main class="flex-1 max-w-7xl w-full mx-auto flex flex-col lg:flex-row">
 
-    <!-- 左側：控制面板 (桌面版固定 420px) -->
+    <!-- 左側控制面板 -->
     <aside class="w-full lg:w-[420px] shrink-0 bg-white border-b lg:border-b-0 lg:border-r border-editorial-border p-5 space-y-5 lg:max-h-[calc(100vh-3.5rem)] lg:overflow-y-auto studio-scroll">
 
-      <!-- 01. 9 種排版風格網格選擇器 -->
+      <!-- 01. 選擇版面風格 (1-4 Free, 5-9 PRO) -->
       <div>
         <div class="flex items-center justify-between mb-2.5">
-          <label class="text-xs font-bold uppercase tracking-wider text-editorial-muted">01. 選擇排版風格（9 款可即時預覽）</label>
-          <span class="text-[11px] text-editorial-muted">前 3 免費 · 後 6 PRO</span>
+          <label class="text-xs font-bold uppercase tracking-wider text-editorial-muted">01. 選擇版面風格</label>
+          <span class="text-[11px] text-editorial-muted">1–4 免費 · 5–9 PRO</span>
         </div>
 
-        <div class="grid grid-cols-3 gap-2" id="theme-selector">
-          <!-- 1. 精裝書頁風 (免費) -->
-          <button type="button" data-theme="book" onclick="setTheme('book')" class="theme-btn flex flex-col justify-between p-2 rounded-xl border-2 border-editorial-ink bg-[#FAF7F2] text-left transition-all">
+        <div class="grid grid-cols-3 gap-2" id="style-selector-grid">
+          <!-- 1. 精裝書頁風 (Free) -->
+          <button type="button" data-style="book" onclick="selectStyle('book')" class="style-btn flex flex-col justify-between p-2 rounded-xl border-2 border-editorial-ink bg-[#FAF7F2] text-left transition-all">
             <div class="w-full flex items-center justify-between mb-1">
               <span class="w-2.5 h-2.5 rounded-full bg-[#E5DEC9] border border-[#C6B99B]"></span>
               <span class="text-[9px] font-mono px-1 rounded bg-stone-200/80 text-stone-700">免費</span>
@@ -267,8 +357,8 @@
             <span class="font-serif font-bold text-[11px] text-stone-900 leading-tight">精裝書頁風</span>
           </button>
 
-          <!-- 2. 極簡深色視窗 (免費) -->
-          <button type="button" data-theme="dark" onclick="setTheme('dark')" class="theme-btn flex flex-col justify-between p-2 rounded-xl border border-editorial-border bg-[#18181B] text-left transition-all hover:border-stone-500">
+          <!-- 2. 極簡深色視窗 (Free) -->
+          <button type="button" data-style="dark" onclick="selectStyle('dark')" class="style-btn flex flex-col justify-between p-2 rounded-xl border border-editorial-border bg-[#18181B] text-left transition-all hover:border-stone-500">
             <div class="w-full flex items-center justify-between mb-1">
               <div class="flex gap-0.5">
                 <span class="w-1.5 h-1.5 rounded-full bg-rose-400"></span>
@@ -279,191 +369,160 @@
             <span class="font-sans font-bold text-[11px] text-white leading-tight">極簡深色視窗</span>
           </button>
 
-          <!-- 3. 點陣手帳紙風 (免費) -->
-          <button type="button" data-theme="dotted" onclick="setTheme('dotted')" class="theme-btn flex flex-col justify-between p-2 rounded-xl border border-editorial-border dotted-journal-paper text-left transition-all hover:border-stone-500">
-            <div class="w-full flex items-center justify-between mb-1">
-              <div class="flex items-center gap-1">
-                <span class="w-1 h-1 rounded-full bg-[#B5ADA0]"></span>
-                <span class="w-1 h-1 rounded-full bg-[#B5ADA0]"></span>
-              </div>
+          <!-- 3. 點陣手帳紙風 (Free) -->
+          <button type="button" data-style="bullet" onclick="selectStyle('bullet')" class="style-btn flex flex-col justify-between p-2 rounded-xl border border-editorial-border style-dot text-left transition-all hover:border-stone-500 relative overflow-hidden">
+            <span class="absolute inset-y-0 left-2 w-[1.5px] bg-[#E29894]/40"></span>
+            <div class="w-full flex items-center justify-between mb-1 pl-1.5">
+              <span class="w-2 h-2 rounded-full bg-[#F6CEA2] border border-[#D99B66]"></span>
               <span class="text-[9px] font-mono px-1 rounded bg-stone-200/85 text-stone-700">免費</span>
             </div>
-            <span class="font-serif font-bold text-[11px] text-stone-900 leading-tight">點陣手帳紙風</span>
+            <span class="font-serif font-bold text-[11px] text-stone-900 leading-tight pl-1.5">點陣手帳紙風</span>
           </button>
 
-          <!-- 4. 暖黃便條紙風 (PRO) -->
-          <button type="button" data-theme="sticky" onclick="setTheme('sticky')" class="theme-btn flex flex-col justify-between p-2 rounded-xl border border-editorial-border bg-[#FEF9C3] text-left transition-all hover:border-stone-500">
+          <!-- 4. 暖黃便條紙風 (Free) -->
+          <button type="button" data-style="sticky" onclick="selectStyle('sticky')" class="style-btn flex flex-col justify-between p-2 rounded-xl border border-editorial-border bg-[#FEF9E3] text-left transition-all hover:border-stone-500">
             <div class="w-full flex items-center justify-between mb-1">
               <span class="w-3 h-1.5 bg-amber-400/80 rounded-[1px]"></span>
-              <span class="text-[9px] font-mono font-bold px-1 rounded bg-amber-200/90 text-amber-900">PRO</span>
+              <span class="text-[9px] font-mono px-1 rounded bg-amber-200/80 text-amber-900">免費</span>
             </div>
             <span class="font-serif font-bold text-[11px] text-stone-900 leading-tight">暖黃便條紙風</span>
           </button>
 
           <!-- 5. 雜誌專訪 Q&A (PRO) -->
-          <button type="button" data-theme="interview" onclick="setTheme('interview')" class="theme-btn flex flex-col justify-between p-2 rounded-xl border border-editorial-border bg-[#FCFBF9] text-left transition-all hover:border-stone-500">
+          <button type="button" data-style="magazine" onclick="selectStyle('magazine')" class="style-btn flex flex-col justify-between p-2 rounded-xl border border-editorial-border bg-[#FCFBF9] text-left transition-all hover:border-stone-500">
             <div class="w-full flex items-center justify-between mb-1">
-              <span class="font-display font-bold text-xs text-amber-700 leading-none">“Q&amp;A</span>
-              <span class="text-[9px] font-mono font-bold px-1 rounded bg-amber-100 text-amber-800">PRO</span>
+              <span class="font-serif font-bold text-xs text-[#B85D3B] leading-none">“Q&amp;A</span>
+              <span class="pro-badge text-[9px] font-mono font-bold px-1 rounded bg-amber-100 text-amber-800">PRO</span>
             </div>
             <span class="font-serif font-bold text-[11px] text-stone-900 leading-tight">雜誌專訪 Q&amp;A</span>
           </button>
 
           <!-- 6. 熱感應小票風 (PRO) -->
-          <button type="button" data-theme="receipt" onclick="setTheme('receipt')" class="theme-btn flex flex-col justify-between p-2 rounded-xl border border-editorial-border bg-[#F8F8F6] text-left transition-all hover:border-stone-500">
+          <button type="button" data-style="receipt" onclick="selectStyle('receipt')" class="style-btn flex flex-col justify-between p-2 rounded-xl border border-editorial-border bg-[#F9F9F8] text-left transition-all hover:border-stone-500">
             <div class="w-full flex items-center justify-between mb-1">
               <span class="w-2.5 h-2.5 border border-dashed border-stone-600"></span>
-              <span class="text-[9px] font-mono font-bold px-1 rounded bg-amber-100 text-amber-800">PRO</span>
+              <span class="pro-badge text-[9px] font-mono font-bold px-1 rounded bg-amber-100 text-amber-800">PRO</span>
             </div>
             <span class="font-mono font-bold text-[11px] text-stone-900 leading-tight">熱感應小票風</span>
           </button>
 
           <!-- 7. 手寫橫線信箋 (PRO) -->
-          <button type="button" data-theme="letter" onclick="setTheme('letter')" class="theme-btn flex flex-col justify-between p-2 rounded-xl border border-editorial-border bg-[#FCF9F2] text-left transition-all hover:border-stone-500">
+          <button type="button" data-style="letter" onclick="selectStyle('letter')" class="style-btn flex flex-col justify-between p-2 rounded-xl border border-editorial-border bg-[#FCF9F2] text-left transition-all hover:border-stone-500">
             <div class="w-full flex items-center justify-between mb-1">
-              <span class="w-2.5 h-2.5 border border-dashed border-[#B85D3B]"></span>
-              <span class="text-[9px] font-mono font-bold px-1 rounded bg-amber-100 text-amber-800">PRO</span>
+              <span class="font-mono text-[9px] text-[#9A7B6A] leading-none">DATE</span>
+              <span class="pro-badge text-[9px] font-mono font-bold px-1 rounded bg-amber-100 text-amber-800">PRO</span>
             </div>
             <span class="font-serif font-bold text-[11px] text-stone-900 leading-tight">手寫橫線信箋</span>
           </button>
 
           <!-- 8. 迴紋針方格便箋 (PRO) -->
-          <button type="button" data-theme="handgrid" onclick="setTheme('handgrid')" class="theme-btn flex flex-col justify-between p-2 rounded-xl border border-editorial-border handgrid-paper text-left transition-all hover:border-stone-500">
+          <button type="button" data-style="handgrid" onclick="selectStyle('handgrid')" class="style-btn flex flex-col justify-between p-2 rounded-xl border border-editorial-border style-paperclip-memo text-left transition-all hover:border-stone-500">
             <div class="w-full flex items-center justify-between mb-1">
               <svg class="w-3 h-3 text-[#B5945B]" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
                 <path d="M5.5 4.5V11a2.5 2.5 0 0 0 5 0V4a1.75 1.75 0 0 0-3.5 0v6.5a1 1 0 0 0 2 0V5" />
               </svg>
-              <span class="text-[9px] font-mono font-bold px-1 rounded bg-amber-100 text-amber-800">PRO</span>
+              <span class="pro-badge text-[9px] font-mono font-bold px-1 rounded bg-amber-100 text-amber-800">PRO</span>
             </div>
             <span class="font-serif font-bold text-[11px] text-stone-900 leading-tight">迴紋針方格便箋</span>
           </button>
 
-          <!-- 9. 日式方眼手帳 (PRO) -->
-          <button type="button" data-theme="techo" onclick="setTheme('techo')" class="theme-btn flex flex-col justify-between p-2 rounded-xl border border-editorial-border techo-grid-paper text-left transition-all hover:border-stone-500">
+          <!-- 9. 日式方格手帳 (PRO) -->
+          <button type="button" data-style="japanese" onclick="selectStyle('japanese')" class="style-btn flex flex-col justify-between p-2 rounded-xl border border-editorial-border style-grid-sheet text-left transition-all hover:border-stone-500">
             <div class="w-full flex items-center justify-between mb-1">
-              <span class="w-3 h-1.5 bg-amber-300/80 -rotate-6"></span>
-              <span class="text-[9px] font-mono font-bold px-1 rounded bg-amber-100 text-amber-800">PRO</span>
+              <span class="w-3 h-1.5 bg-[#E8D6B5] rounded-[1px] -rotate-2"></span>
+              <span class="pro-badge text-[9px] font-mono font-bold px-1 rounded bg-amber-100 text-amber-800">PRO</span>
             </div>
-            <span class="font-sans font-bold text-[11px] text-stone-900 leading-tight">日式方眼手帳</span>
+            <span class="font-sans font-bold text-[11px] text-stone-900 leading-tight">日式方格手帳</span>
           </button>
         </div>
       </div>
 
-      <!-- 02. 一鍵情境範例切換器 -->
+      <!-- 02. 一鍵套用情境範例 -->
       <div>
         <label class="block text-xs font-bold uppercase tracking-wider text-editorial-muted mb-2">02. 一鍵套用情境範例</label>
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
           <button type="button" onclick="applyPreset('book')" class="px-2 py-1.5 text-[11px] font-medium rounded-lg bg-stone-100 hover:bg-stone-200 text-stone-800 transition text-center">讀書金句</button>
-          <button type="button" onclick="applyPreset('night')" class="px-2 py-1.5 text-[11px] font-medium rounded-lg bg-stone-100 hover:bg-stone-200 text-stone-800 transition text-center">生活隨筆</button>
+          <button type="button" onclick="applyPreset('life')" class="px-2 py-1.5 text-[11px] font-medium rounded-lg bg-stone-100 hover:bg-stone-200 text-stone-800 transition text-center">生活隨筆</button>
           <button type="button" onclick="applyPreset('podcast')" class="px-2 py-1.5 text-[11px] font-medium rounded-lg bg-stone-100 hover:bg-stone-200 text-stone-800 transition text-center">Podcast 專訪</button>
           <button type="button" onclick="applyPreset('work')" class="px-2 py-1.5 text-[11px] font-medium rounded-lg bg-stone-100 hover:bg-stone-200 text-stone-800 transition text-center">職場觀點</button>
         </div>
       </div>
 
-      <!-- 03. 文字編輯與重點螢光標記 -->
+      <!-- 03. 編輯卡片內容 -->
       <div class="space-y-2.5">
         <div class="flex items-center justify-between">
-          <label for="main-text" class="text-xs font-bold uppercase tracking-wider text-editorial-muted">03. 編輯卡片內容</label>
+          <label for="body-input" class="text-xs font-bold uppercase tracking-wider text-editorial-muted">03. 編輯卡片內容</label>
           <span class="text-[11px] font-mono text-editorial-muted"><span id="char-count" class="font-semibold text-editorial-ink">0</span> 字</span>
         </div>
 
-        <!-- 選填：引言 / 提問標題 -->
         <div>
-          <input id="subtitle-input" type="text" oninput="renderCard()" placeholder="選填：引言 ／ 專訪提問標題（Q）" class="w-full rounded-xl border border-editorial-border bg-stone-50/70 focus:bg-white focus:border-editorial-ink focus:ring-0 px-3 py-2 text-xs transition" />
+          <input id="title-input" type="text" oninput="renderCard()" value="CHAPTER 02 · 身份認同與習慣" placeholder="標題 ／ 章節引言 ／ 專訪提問" class="w-full rounded-xl border border-editorial-border bg-stone-50/70 focus:bg-white focus:border-editorial-ink focus:ring-0 px-3 py-2 text-xs transition" />
         </div>
 
-        <!-- 主內文輸入框 -->
         <div>
-          <textarea id="main-text" rows="5" oninput="handleContentChange()" placeholder="輸入金句或長文，可用 ==文字== 標記重點..." class="w-full rounded-xl border border-editorial-border bg-stone-50/70 focus:bg-white focus:border-editorial-ink focus:ring-0 p-3 text-sm leading-relaxed transition resize-none"></textarea>
+          <textarea id="body-input" rows="5" oninput="handleBodyChange()" placeholder="輸入金句或長文，可用 ==文字== 標記重點..." class="w-full rounded-xl border border-editorial-border bg-stone-50/70 focus:bg-white focus:border-editorial-ink focus:ring-0 p-3 text-sm leading-relaxed transition resize-none"></textarea>
         </div>
 
-        <!-- 螢光標記快捷按鈕列 -->
         <div class="flex items-center justify-between gap-2">
           <div class="flex items-center gap-1.5">
-            <button type="button" onclick="wrapSelectionWithHighlight()" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-amber-100/90 hover:bg-amber-200/80 text-amber-950 border border-amber-300/80 transition">
-              <svg class="w-3.5 h-3.5 text-amber-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
-              </svg>
-              標記選取文字
+            <button type="button" onclick="wrapHighlight()" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-amber-100/90 hover:bg-amber-200/80 text-amber-950 border border-amber-300/80 transition">
+              <span>🖍 標記選取文字</span>
             </button>
-            <button type="button" onclick="clearAllHighlights()" class="px-2.5 py-1.5 rounded-lg text-xs text-stone-600 hover:text-stone-900 bg-stone-100 hover:bg-stone-200 transition">
+            <button type="button" onclick="clearHighlights()" class="px-2.5 py-1.5 rounded-lg text-xs text-stone-600 hover:text-stone-900 bg-stone-100 hover:bg-stone-200 transition">
               清除標記
             </button>
           </div>
           <span class="text-[10px] font-mono text-editorial-muted">==重點==</span>
         </div>
 
-        <!-- 作者 / 品牌署名 -->
         <div>
-          <input id="author-input" type="text" oninput="renderCard()" value="《原子習慣》 · James Clear" placeholder="作者 ／ 出處 ／ 品牌署名" class="w-full rounded-xl border border-editorial-border bg-stone-50/70 focus:bg-white focus:border-editorial-ink focus:ring-0 px-3 py-2 text-xs transition" />
+          <input id="source-input" type="text" oninput="renderCard()" value="《原子習慣》· James Clear" placeholder="作者 ／ 出處 ／ 品牌署名" class="w-full rounded-xl border border-editorial-border bg-stone-50/70 focus:bg-white focus:border-editorial-ink focus:ring-0 px-3 py-2 text-xs transition" />
         </div>
       </div>
 
-      <!-- 04. 智慧排版與尺寸比例控制 -->
+      <!-- 04. 尺寸比例與智慧字級平衡 -->
       <div class="p-3.5 rounded-2xl bg-stone-50 border border-editorial-border space-y-3.5">
-        <!-- 比例切換 -->
         <div class="flex items-center justify-between">
           <span class="text-xs font-bold uppercase tracking-wider text-editorial-muted">04. 尺寸比例</span>
           <div class="inline-flex rounded-lg bg-stone-200/80 p-0.5" id="ratio-selector">
-            <button type="button" data-ratio="4:5" onclick="setRatio('4:5')" class="ratio-btn px-2.5 py-1 rounded-md text-xs font-mono font-semibold bg-white text-editorial-ink shadow-2xs transition">4:5 貼文</button>
-            <button type="button" data-ratio="9:16" onclick="setRatio('9:16')" class="ratio-btn px-2.5 py-1 rounded-md text-xs font-mono text-stone-600 hover:text-editorial-ink transition">9:16 限動</button>
-            <button type="button" data-ratio="1:1" onclick="setRatio('1:1')" class="ratio-btn px-2.5 py-1 rounded-md text-xs font-mono text-stone-600 hover:text-editorial-ink transition">1:1 方形</button>
+            <button type="button" data-ratio="4:5" onclick="selectRatio('4:5')" class="ratio-btn px-2.5 py-1 rounded-md text-xs font-mono font-semibold bg-white text-editorial-ink shadow-2xs transition">4:5 貼文</button>
+            <button type="button" data-ratio="9:16" onclick="selectRatio('9:16')" class="ratio-btn px-2.5 py-1 rounded-md text-xs font-mono text-stone-600 hover:text-editorial-ink transition">9:16 限動</button>
+            <button type="button" data-ratio="1:1" onclick="selectRatio('1:1')" class="ratio-btn px-2.5 py-1 rounded-md text-xs font-mono text-stone-600 hover:text-editorial-ink transition">1:1 方形</button>
           </div>
         </div>
 
         <hr class="border-editorial-border" />
 
-        <!-- 智慧字級平衡與三段微調按鈕 -->
         <div class="space-y-2.5">
           <div class="flex items-center justify-between">
             <div>
               <span class="text-xs font-semibold text-editorial-ink">智慧字級自動平衡</span>
-              <p class="text-[10px] text-editorial-muted">依字數長短自動調整字級，防止文字溢出</p>
+              <p class="text-[10px] text-editorial-muted">依字數與比例自動微調字級，避免溢出</p>
             </div>
             <label class="relative inline-flex items-center cursor-pointer">
-              <input type="checkbox" id="auto-scale-toggle" checked onchange="handleAutoScaleToggle()" class="sr-only peer" />
+              <input type="checkbox" id="auto-scale-checkbox" checked onchange="toggleAutoScale()" class="sr-only peer" />
               <div class="w-9 h-5 bg-stone-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-editorial-ink"></div>
             </label>
           </div>
 
           <div class="flex items-center justify-between pt-0.5">
-            <span class="text-[11px] text-editorial-muted">字級微調 (<span id="font-size-display" class="font-mono text-editorial-ink font-semibold">17px</span>)</span>
-            <div class="inline-flex rounded-lg bg-stone-200/80 p-0.5" id="size-preset-selector">
-              <button type="button" data-size="standard" onclick="setFontScalePreset('standard')" class="size-preset-btn px-2.5 py-1 rounded-md text-xs font-medium bg-white text-editorial-ink shadow-2xs transition">標準</button>
-              <button type="button" data-size="large" onclick="setFontScalePreset('large')" class="size-preset-btn px-2.5 py-1 rounded-md text-xs font-medium text-stone-600 hover:text-editorial-ink transition">偏大</button>
-              <button type="button" data-size="xlarge" onclick="setFontScalePreset('xlarge')" class="size-preset-btn px-2.5 py-1 rounded-md text-xs font-medium text-stone-600 hover:text-editorial-ink transition">特大</button>
+            <span class="text-[11px] text-editorial-muted">字級微調 (<span id="computed-font-label" class="font-mono text-editorial-ink font-semibold">17px</span>)</span>
+            <div class="inline-flex rounded-lg bg-stone-200/80 p-0.5" id="font-preset-selector">
+              <button type="button" data-size="standard" onclick="selectFontPreset('standard')" class="font-preset-btn px-2.5 py-1 rounded-md text-xs font-medium bg-white text-editorial-ink shadow-2xs transition">標準</button>
+              <button type="button" data-size="large" onclick="selectFontPreset('large')" class="font-preset-btn px-2.5 py-1 rounded-md text-xs font-medium text-stone-600 hover:text-editorial-ink transition">偏大</button>
+              <button type="button" data-size="xlarge" onclick="selectFontPreset('xlarge')" class="font-preset-btn px-2.5 py-1 rounded-md text-xs font-medium text-stone-600 hover:text-editorial-ink transition">特大</button>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- Pro 專屬自訂品牌浮水印設定區 (解鎖後顯示) -->
-      <div id="pro-custom-watermark-box" class="hidden p-3.5 rounded-2xl bg-amber-50/80 border border-amber-200 space-y-2">
-        <div class="flex items-center justify-between">
-          <div class="flex items-center gap-1.5">
-            <span class="px-1.5 py-0.5 text-[10px] font-mono font-bold bg-amber-500 text-white rounded">PRO 已解鎖</span>
-            <span class="text-xs font-bold text-amber-950">移除或自訂品牌署名</span>
-          </div>
-          <label class="inline-flex items-center gap-1.5 text-xs text-amber-900 cursor-pointer">
-            <input type="checkbox" id="hide-watermark-toggle" checked onchange="toggleCustomBrandInput()" class="rounded border-amber-400 text-amber-600 focus:ring-0" />
-            <span>完全無浮水印</span>
-          </label>
-        </div>
-        <div id="custom-brand-input-wrap" class="hidden pt-1">
-          <input type="text" id="custom-watermark-text" oninput="renderCard()" placeholder="輸入自訂品牌或 IG 帳號（例如：@studio.lin）" class="w-full rounded-xl border border-amber-300 bg-white px-3 py-1.5 text-xs focus:border-amber-600 focus:ring-0" />
-        </div>
-      </div>
-
-      <!-- 底部主要行動按鈕：一鍵下載 PNG -->
+      <!-- 底部主要行動按鈕 -->
       <div class="pt-1 sticky bottom-0 bg-white pb-1">
-        <button type="button" id="download-btn" onclick="exportCardToPNG()" class="w-full py-3.5 px-5 rounded-xl bg-editorial-ink hover:bg-stone-800 active:scale-[0.99] text-white font-medium text-sm flex items-center justify-center gap-2 shadow-md transition-all">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-          </svg>
-          <span id="download-btn-text">下載高解析度 PNG 圖卡</span>
+        <button type="button" id="primary-action-btn" onclick="handlePrimaryAction()" class="w-full py-3.5 px-5 rounded-xl bg-editorial-ink hover:bg-stone-800 active:scale-[0.99] text-white font-medium text-sm flex items-center justify-center gap-2 shadow-md transition-all">
+          <span id="primary-action-text">⬇ 下載高解析度 PNG 圖卡</span>
         </button>
         <p class="text-center text-[11px] text-editorial-muted mt-1.5">
-          純瀏覽器本地端渲染 · <span id="export-quality-hint">目前為 2x 高清匯出</span>
+          純瀏覽器本地端渲染 · <span id="export-spec-subtext">2x 高清匯出</span>
         </p>
       </div>
     </aside>
@@ -475,25 +534,24 @@
       <div class="w-full max-w-xl flex flex-wrap items-center justify-between gap-2 mb-4">
         <div class="flex items-center gap-2 text-xs text-stone-700 bg-white/85 backdrop-blur-xs px-3 py-1.5 rounded-full border border-stone-300/70">
           <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-          <span id="current-style-label" class="font-medium">精裝書頁風</span>
+          <span id="active-style-badge" class="font-medium">精裝書頁風</span>
           <span class="text-stone-300">|</span>
-          <span id="preview-meta-spec" class="font-mono text-[11px]">4:5 · 2x 高清</span>
+          <span id="active-meta-badge" class="font-mono text-[11px]">4:5 · 2x 高清</span>
         </div>
 
-        <button type="button" onclick="copyFormattedText()" class="text-xs text-stone-700 hover:text-stone-950 bg-white/85 hover:bg-white px-3 py-1.5 rounded-full border border-stone-300/70 transition flex items-center gap-1.5">
+        <button type="button" id="copy-text-btn" onclick="copyPlainPost()" class="text-xs text-stone-700 hover:text-stone-950 bg-white/85 hover:bg-white px-3 py-1.5 rounded-full border border-stone-300/70 transition flex items-center gap-1.5">
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
           </svg>
-          <span>複製純文字貼文</span>
+          <span id="copy-text-label">複製純文字貼文</span>
         </button>
       </div>
 
-      <!-- 圖卡居中展示舞台 (支援窄螢幕自動等比縮放防破版) -->
+      <!-- 圖卡居中展示舞台 -->
       <div class="flex-1 w-full flex items-center justify-center my-auto py-2" id="preview-stage-wrapper">
         <div id="preview-scale-box" class="origin-center transition-transform duration-200">
-          <!-- 核心截圖匯出容器 (#capture-card) -->
           <div id="capture-card" class="relative overflow-hidden select-none shadow-[0_24px_54px_-12px_rgba(0,0,0,0.24)]" style="width: 380px; min-height: 475px;">
-            <!-- 內容由 JavaScript 動態渲染 -->
+            <!-- 由 JS 動態渲染 -->
           </div>
         </div>
       </div>
@@ -501,165 +559,347 @@
       <!-- 預覽區底部提示 -->
       <div class="mt-4 text-center">
         <p class="text-xs text-stone-500">
-          所有 9 款風格皆可即時點擊預覽；試試切換「Podcast 專訪」範例搭配「雜誌專訪 Q&amp;A」風格
+          前往 Instagram <span class="font-mono text-stone-700">@onyou.hub</span> 留言分享領取解鎖碼，即可無浮水印匯出全部 9 款風格
         </p>
       </div>
     </section>
 
   </main>
 
-  <!-- 單次買斷付費牆 (Pro 解鎖) 互動視窗 -->
-  <div id="pro-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-stone-950/60 backdrop-blur-xs p-4">
-    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border border-stone-200 relative">
-      <button type="button" onclick="closeProModal()" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-stone-100 hover:bg-stone-200 flex items-center justify-center text-stone-500 transition">
+  <!-- Instagram @onyou.hub 免費解鎖彈窗 -->
+  <div id="unlock-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-stone-950/60 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border border-stone-200 relative max-h-[92vh] overflow-y-auto studio-scroll">
+      <button type="button" onclick="closeUnlockModal()" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-stone-100 hover:bg-stone-200 flex items-center justify-center text-stone-500 transition" aria-label="關閉視窗">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
         </svg>
       </button>
 
       <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-semibold mb-3">
-        <span>創作者終身買斷 · 免月費訂閱</span>
+        <span>🎁 創作者互動限定 · 免費領取通關碼</span>
       </div>
 
       <h3 class="font-serif font-bold text-2xl text-editorial-ink">解鎖 好字在 WordJoy Pro</h3>
       <p class="text-xs sm:text-sm text-editorial-muted mt-1.5 leading-relaxed">
-        一次買斷解鎖全部 6 款設計風格包、無浮水印純淨匯出與 3x 超清視網膜畫質。
+        無需付費！只要在 Instagram 留言互動並私訊取得專屬通關碼，即可在目前裝置永久開通全部功能：
       </p>
 
-      <ul class="my-5 space-y-3 text-sm">
+      <!-- 3 項 Pro 權益 -->
+      <ul class="my-4 space-y-2.5 text-sm bg-stone-50 p-4 rounded-2xl border border-stone-200/80">
         <li class="flex items-start gap-2.5">
-          <span class="w-5 h-5 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0 mt-0.5 text-xs font-bold">✓</span>
+          <span class="w-5 h-5 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0 mt-0.5 text-xs font-bold">①</span>
           <div>
-            <span class="font-semibold text-editorial-ink">解鎖全部 6 款設計風格包匯出權限</span>
-            <p class="text-xs text-editorial-muted">包含暖黃便條紙、雜誌專訪 Q&amp;A、手寫信箋與日式手帳</p>
+            <span class="font-semibold text-editorial-ink">解鎖全部 5 款限定文具紙張風格</span>
+            <p class="text-xs text-editorial-muted">雜誌專訪 Q&amp;A、熱感應小票、手寫信箋、迴紋針便箋、日式方格手帳</p>
           </div>
         </li>
         <li class="flex items-start gap-2.5">
-          <span class="w-5 h-5 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0 mt-0.5 text-xs font-bold">✓</span>
+          <span class="w-5 h-5 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0 mt-0.5 text-xs font-bold">②</span>
           <div>
-            <span class="font-semibold text-editorial-ink">移除工具浮水印 ／ 自訂個人品牌署名</span>
-            <p class="text-xs text-editorial-muted">將每張分享圖變成你的專屬自媒體名片</p>
+            <span class="font-semibold text-editorial-ink">移除所有預覽霧面與品牌浮水印</span>
+            <p class="text-xs text-editorial-muted">匯出完全純淨、可直接發佈的質感社群卡片</p>
           </div>
         </li>
         <li class="flex items-start gap-2.5">
-          <span class="w-5 h-5 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0 mt-0.5 text-xs font-bold">✓</span>
+          <span class="w-5 h-5 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0 mt-0.5 text-xs font-bold">③</span>
           <div>
-            <span class="font-semibold text-editorial-ink">啟用 3x 超清解析度 PNG 匯出</span>
-            <p class="text-xs text-editorial-muted">社群壓縮後字體邊緣依然如印刷品般銳利</p>
+            <span class="font-semibold text-editorial-ink">升級 3x 超高解析度 PNG 匯出</span>
+            <p class="text-xs text-editorial-muted">發佈至 IG 與 Threads 依然維持印刷級銳利字體</p>
           </div>
         </li>
       </ul>
 
-      <div class="p-4 rounded-2xl bg-stone-50 border border-stone-200 flex items-center justify-between mb-5">
-        <div>
-          <span class="text-xs text-editorial-muted block">終身單次買斷價</span>
-          <div class="flex items-baseline gap-1.5">
-            <span class="font-mono font-bold text-2xl text-editorial-ink">NT$ 99</span>
-            <span class="text-xs text-stone-400 line-through">NT$ 199</span>
-          </div>
+      <!-- 步驟 1：前往 IG @onyou.hub -->
+      <div class="p-4 rounded-2xl bg-gradient-to-br from-amber-50 to-orange-50/70 border border-amber-200/90 space-y-3 mb-4">
+        <div class="flex items-center gap-2">
+          <span class="px-2 py-0.5 rounded-md bg-amber-900 text-white font-mono text-[10px] font-bold">STEP 1</span>
+          <span class="text-xs font-bold text-amber-950">前往 Instagram 留言領取通關碼</span>
         </div>
-        <span class="text-xs font-medium px-2.5 py-1 rounded-lg bg-stone-200/80 text-stone-700">支援 Apple Pay / 信用卡</span>
+        <p class="text-xs text-stone-700 leading-relaxed">
+          點擊下方按鈕前往 <strong class="font-mono text-editorial-ink">@onyou.hub</strong> 貼文留言「<strong class="text-amber-900">好字在</strong>」並分享，私訊即可獲得專屬解鎖碼。
+        </p>
+        <a href="https://www.instagram.com/onyou.hub/" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-amber-500 via-orange-500 to-rose-500 hover:opacity-95 text-white font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-sm transition">
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+          </svg>
+          <span>前往 Instagram (@onyou.hub) 留言領碼 ↗</span>
+        </a>
       </div>
 
+      <!-- 步驟 2：輸入通關碼 -->
       <div class="space-y-2.5">
-        <button type="button" onclick="activateProDemo()" class="w-full py-3.5 px-4 rounded-xl bg-editorial-ink hover:bg-stone-800 text-white font-medium text-sm shadow-md transition">
-          立即模擬完成買斷解鎖（體驗 Pro 會員）
-        </button>
-        <button type="button" onclick="closeProModal()" class="w-full py-2 text-xs text-editorial-muted hover:text-editorial-ink transition">
-          先繼續預覽測試
-        </button>
+        <div class="flex items-center gap-2">
+          <span class="px-2 py-0.5 rounded-md bg-editorial-ink text-white font-mono text-[10px] font-bold">STEP 2</span>
+          <span class="text-xs font-bold text-editorial-ink">輸入收到的解鎖碼</span>
+        </div>
+        <div class="flex gap-2">
+          <input id="unlock-code-input" type="text" onkeydown="if(event.key==='Enter') verifyUnlockCode()" placeholder="例如：WJ-8429" class="flex-1 rounded-xl border border-stone-300 focus:border-editorial-ink focus:ring-0 px-3.5 py-2.5 text-sm font-mono uppercase bg-stone-50 focus:bg-white transition" />
+          <button type="button" onclick="verifyUnlockCode()" class="px-4 py-2.5 rounded-xl bg-editorial-ink hover:bg-stone-800 text-white font-semibold text-xs sm:text-sm shrink-0 transition">
+            立即驗證解鎖
+          </button>
+        </div>
+        <p id="unlock-error-text" class="hidden text-xs text-rose-600 font-medium pl-1">
+          解鎖碼不正確，請確認是否輸入完整（例如：WJ-8429），或前往 IG @onyou.hub 私訊領取。
+        </p>
       </div>
     </div>
   </div>
 
-  <!-- 輕量提示氣泡 (Toast Message Box，取代 alert) -->
+  <!-- 輕量提示氣泡 (Toast) -->
   <div id="toast-box" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-200">
     <div class="bg-stone-900/95 text-white text-xs font-medium px-4 py-2.5 rounded-full shadow-lg flex items-center gap-2">
-      <span id="toast-dot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
-      <span id="toast-text">提示訊息</span>
+      <span class="w-2 h-2 rounded-full bg-yellow-300"></span>
+      <span id="toast-message">提示訊息</span>
     </div>
   </div>
 
   <script>
     // ==========================================
-    // 1. 應用程式狀態與 9 款風格設定
+    // 1. 狀態管理、預設通關碼與 9 款風格定義
     // ==========================================
-    const STYLE_META = {
-      book:       { name: '精裝書頁風', isPro: false },
-      dark:       { name: '極簡深色視窗', isPro: false },
-      dotted:     { name: '點陣手帳紙風', isPro: false },
-      sticky:     { name: '暖黃便條紙風', isPro: true },
-      interview:  { name: '雜誌專訪 Q&A', isPro: true },
-      receipt:    { name: '熱感應小票風', isPro: true },
-      letter:     { name: '手寫橫線信箋', isPro: true },
-      handgrid:   { name: '迴紋針方格便箋', isPro: true },
-      techo:      { name: '日式方眼手帳', isPro: true }
+    const STORAGE_KEY = 'wordjoy_pro_unlocked';
+
+    const PRESET_CODES = new Set([
+      'WJ-8429',
+      'WJ-3195',
+      'WJ-6704',
+      'WJ-9512',
+      'WJ-2048',
+      'WJ-7391',
+      'WJ-4610',
+      'WJ-5923',
+      'WJ-1847',
+      'WJ-6280',
+      'WJ-9034',
+      'WJ-4176',
+      'ONYOUHUB',
+      'WORDJOY'
+    ]);
+
+    const STYLES = {
+      book:     { name: '精裝書頁風', isPro: false },
+      dark:     { name: '極簡深色視窗', isPro: false },
+      bullet:   { name: '點陣手帳紙風', isPro: false },
+      sticky:   { name: '暖黃便條紙風', isPro: false },
+      magazine: { name: '雜誌專訪 Q&A', isPro: true },
+      receipt:  { name: '熱感應小票風', isPro: true },
+      letter:   { name: '手寫橫線信箋', isPro: true },
+      handgrid: { name: '迴紋針方格便箋', isPro: true },
+      japanese: { name: '日式方格手帳', isPro: true }
     };
 
-    const state = {
-      theme: 'book',
-      ratio: '4:5',
-      autoScale: true,
-      sizePreset: 'standard', // 'standard' | 'large' | 'xlarge'
-      isPro: false
-    };
-
-    // 四組精選情境範例內容
     const PRESETS = {
       book: {
-        theme: 'book',
-        subtitle: 'CHAPTER 02 · 身份認同與習慣',
-        text: '真正決定你人生高度的，從來不是偶爾一次的爆發力，而是==每天願意重複執行的微習慣==。\n\n當你把焦點從「想要達成什麼目標」轉移到「想要成為什麼樣的人」，每一次微小的行動，都是在為未來的自己投下一張信任票。',
-        author: '《原子習慣》 · James Clear'
+        style: 'book',
+        title: 'CHAPTER 02 · 身份認同與習慣',
+        body: '真正決定你人生高度的，從來不是偶爾一次的爆發力，而是==每天願意重複執行的微習慣==。\n\n當你把焦點從「想要達成什麼目標」轉移到「想要成為什麼樣的人」，每一次微小的行動，都是在為未來的自己投下一張信任票。',
+        source: '《原子習慣》· James Clear'
       },
-      night: {
-        theme: 'dotted',
-        subtitle: '23:45 · 台北雨夜散步筆記',
-        text: '生活並不需要時刻都排滿進度表。\n\n有時候在雨停後的巷口買一杯熱拿鐵，==允許自己發呆半小時，其實是一種必要的靈魂校準==。把步調放慢，才能聽見自己真正想走去哪裡。',
-        author: '日常手記 · 台北散步'
+      life: {
+        style: 'bullet',
+        title: '23:45 · 台北雨夜散步筆記',
+        body: '生活並不需要時刻都排滿進度表。\n\n有時候在雨停後的巷口買一杯熱拿鐵，==允許自己發呆半小時，其實是一種必要的靈魂校準==。把步調放慢，才能聽見自己真正想走去哪裡。',
+        source: '日常手記 · 台北散步'
       },
       podcast: {
-        theme: 'interview',
-        subtitle: '在資訊爆炸的時代，獨立創作者如何保持專注？',
-        text: 'Q: 面對每天湧入的各種新工具與趨勢，你怎麼決定該把時間花在哪裡？\nA: 我會先問自己一個問題：==三年後，這件事還會不會有人在乎？==如果答案是否定的，我就不值得為它感到焦慮。',
-        author: '《創作者備忘錄》 EP.42'
+        style: 'magazine',
+        title: '在資訊爆炸的時代，獨立創作者如何保持專注？',
+        body: 'Q: 面對每天湧入的各種新工具與趨勢，你怎麼決定該把時間花在哪裡？\nA: 我會先問自己一個問題：==三年後，這件事還會不會有人在乎？==如果答案是否定的，我就不值得為它感到焦慮。',
+        source: '《創作者備忘錄》 EP.42'
       },
       work: {
-        theme: 'dark',
-        subtitle: '職場溝通與產品思維',
-        text: '好的產品設計從來不是把所有功能塞進同一個畫面，而是==幫使用者省去不必要的猶豫與決策時間==。\n\n把複雜的問題拆解成每個人都能立刻執行的下一步，這才是專業真正的價值。',
-        author: '產品思考筆記 · 週報精選'
+        style: 'dark',
+        title: '職場溝通與產品思維',
+        body: '好的產品設計從來不是把所有功能塞進同一個畫面，而是==幫使用者省去不必要的猶豫與決策時間==。\n\n把複雜的問題拆解成每個人都能立刻執行的下一步，這才是專業真正的價值。',
+        source: '產品思考筆記 · 週報精選'
       }
     };
 
+    const state = {
+      style: 'book',
+      ratio: '4:5',
+      autoScale: true,
+      fontPreset: 'standard',
+      isPro: false,
+      isDev: false
+    };
+
     // ==========================================
-    // 2. 初始化與響應式畫布縮放
+    // 2. 初始化、隱藏開發者模式偵測與畫布自適應縮放
     // ==========================================
     window.addEventListener('DOMContentLoaded', () => {
+      try {
+        if (localStorage.getItem(STORAGE_KEY) === 'true') {
+          state.isPro = true;
+        }
+      } catch (e) {}
+
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('dev') === '1') {
+        state.isDev = true;
+      }
+
+      syncDevToolbar();
+      syncProUI();
       applyPreset('book');
-      fitPreviewToScreen();
-      window.addEventListener('resize', fitPreviewToScreen);
+      fitPreviewScale();
+      window.addEventListener('resize', fitPreviewScale);
     });
 
-    function fitPreviewToScreen() {
+    let logoClicks = 0;
+    let logoClickResetTimer = null;
+    function handleSecretLogoClick() {
+      logoClicks += 1;
+      clearTimeout(logoClickResetTimer);
+      logoClickResetTimer = setTimeout(() => {
+        logoClicks = 0;
+      }, 2500);
+
+      if (logoClicks >= 5) {
+        logoClicks = 0;
+        state.isDev = !state.isDev;
+        syncDevToolbar();
+        showToast(state.isDev ? '已開啟隱藏開發者模式' : '已隱藏開發者工具列');
+      }
+    }
+
+    function syncDevToolbar() {
+      const toolbar = document.getElementById('dev-toolbar');
+      if (!toolbar) return;
+      toolbar.style.display = state.isDev ? 'flex' : 'none';
+    }
+
+    function toggleDevProState() {
+      state.isPro = !state.isPro;
+      try {
+        localStorage.setItem(STORAGE_KEY, state.isPro ? 'true' : 'false');
+      } catch (e) {}
+      syncProUI();
+      showToast(state.isPro ? '【開發測試】已切換為 Pro 已解鎖狀態' : '【開發測試】已切換為免費訪客狀態');
+    }
+
+    function fitPreviewScale() {
       const wrapper = document.getElementById('preview-stage-wrapper');
       const scaleBox = document.getElementById('preview-scale-box');
       if (!wrapper || !scaleBox) return;
 
       const availableWidth = wrapper.clientWidth - 16;
-      const cardBaseWidth = 380;
-      const scale = availableWidth < cardBaseWidth ? Math.max(0.72, availableWidth / cardBaseWidth) : 1;
+      const baseWidth = 380;
+      const scale = availableWidth < baseWidth ? Math.max(0.72, availableWidth / baseWidth) : 1;
       scaleBox.style.transform = `scale(${scale})`;
     }
 
     // ==========================================
-    // 3. 控制面板互動邏輯
+    // 3. Instagram @onyou.hub 解鎖驗證流程
     // ==========================================
-    function setTheme(themeName) {
-      state.theme = themeName;
-      document.querySelectorAll('.theme-btn').forEach(btn => {
-        const isSelected = btn.dataset.theme === themeName;
-        if (isSelected) {
+    function isValidCode(raw) {
+      const code = (raw || '').trim().toUpperCase();
+      if (!code) return false;
+      if (PRESET_CODES.has(code)) return true;
+
+      const match = /^WJ-(\d{4})$/.exec(code);
+      if (match) {
+        const sum = match[1].split('').reduce((acc, d) => acc + Number(d), 0);
+        if (sum === 20) return true;
+      }
+      return false;
+    }
+
+    function handleHeaderProClick() {
+      if (!state.isPro) {
+        openUnlockModal();
+      } else {
+        showToast('✓ 你的裝置已永久解鎖 WordJoy Pro 全部功能！');
+      }
+    }
+
+    function openUnlockModal() {
+      const modal = document.getElementById('unlock-modal');
+      const errEl = document.getElementById('unlock-error-text');
+      const inputEl = document.getElementById('unlock-code-input');
+
+      if (errEl) errEl.classList.add('hidden');
+      if (inputEl) inputEl.value = '';
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeUnlockModal() {
+      const modal = document.getElementById('unlock-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function verifyUnlockCode() {
+      const inputEl = document.getElementById('unlock-code-input');
+      const errEl = document.getElementById('unlock-error-text');
+      const val = inputEl ? inputEl.value : '';
+
+      if (isValidCode(val)) {
+        state.isPro = true;
+        try {
+          localStorage.setItem(STORAGE_KEY, 'true');
+        } catch (e) {}
+        if (errEl) errEl.classList.add('hidden');
+        closeUnlockModal();
+        syncProUI();
+        showToast('🎉 解鎖成功！已移除霧面遮罩與浮水印，並開啟 3x 超清匯出！');
+      } else {
+        if (errEl) errEl.classList.remove('hidden');
+        if (inputEl) inputEl.focus();
+      }
+    }
+
+    function syncProUI() {
+      const headerBtn = document.getElementById('header-pro-btn');
+      const headerLabel = document.getElementById('header-pro-label');
+
+      if (state.isPro) {
+        headerBtn.className = 'flex items-center gap-1.5 px-3 sm:px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all border border-emerald-300 bg-emerald-50 text-emerald-900';
+        headerLabel.textContent = '✓ PRO 已解鎖';
+      } else {
+        headerBtn.className = 'flex items-center gap-1.5 px-3 sm:px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all border border-amber-300 bg-amber-50 text-amber-950 hover:bg-amber-100 shadow-2xs';
+        headerLabel.textContent = '🎁 免費領取 Pro 解鎖碼';
+      }
+
+      document.querySelectorAll('.pro-badge').forEach(badge => {
+        if (state.isPro) {
+          badge.textContent = '已解鎖';
+          badge.className = 'pro-badge text-[9px] font-mono font-bold px-1 rounded bg-emerald-100 text-emerald-800';
+        } else {
+          badge.textContent = 'PRO';
+          badge.className = 'pro-badge text-[9px] font-mono font-bold px-1 rounded bg-amber-100 text-amber-800';
+        }
+      });
+
+      selectStyle(state.style);
+    }
+
+    function syncActionButtons() {
+      const actionBtn = document.getElementById('primary-action-btn');
+      const actionText = document.getElementById('primary-action-text');
+      const subtext = document.getElementById('export-spec-subtext');
+      const meta = STYLES[state.style] || { name: '精裝書頁風', isPro: false };
+      const isLocked = meta.isPro && !state.isPro;
+
+      if (isLocked) {
+        actionBtn.className = 'w-full py-3.5 px-5 rounded-xl bg-editorial-accent hover:opacity-95 active:scale-[0.99] text-white font-semibold text-sm flex items-center justify-center gap-2 shadow-md transition-all';
+        actionText.textContent = '🔒 解鎖 PRO 並下載此風格圖卡';
+        subtext.textContent = 'IG @onyou.hub 私訊領碼即可解除霧面鎖定';
+      } else {
+        actionBtn.className = 'w-full py-3.5 px-5 rounded-xl bg-editorial-ink hover:bg-stone-800 active:scale-[0.99] text-white font-medium text-sm flex items-center justify-center gap-2 shadow-md transition-all';
+        actionText.textContent = '⬇ 下載高解析度 PNG 圖卡';
+        subtext.textContent = state.isPro ? '3x 超清無浮水印匯出' : '2x 高清匯出';
+      }
+    }
+
+    // ==========================================
+    // 4. 編輯器控制與互動邏輯
+    // ==========================================
+    function selectStyle(styleKey) {
+      state.style = styleKey;
+      document.querySelectorAll('.style-btn').forEach(btn => {
+        if (btn.dataset.style === styleKey) {
           btn.classList.remove('border', 'border-editorial-border');
           btn.classList.add('border-2', 'border-editorial-ink', 'shadow-xs');
         } else {
@@ -668,29 +908,27 @@
         }
       });
 
-      const meta = STYLE_META[themeName] || { name: '精裝書頁風', isPro: false };
-      const labelEl = document.getElementById('current-style-label');
-      if (labelEl) {
-        labelEl.textContent = meta.isPro && !state.isPro ? `${meta.name}（PRO 預覽中）` : meta.name;
+      const meta = STYLES[styleKey] || { name: '精裝書頁風', isPro: false };
+      const badgeEl = document.getElementById('active-style-badge');
+      if (badgeEl) {
+        badgeEl.textContent = meta.isPro && !state.isPro ? `${meta.name}（PRO 預覽中）` : meta.name;
       }
 
+      syncActionButtons();
       renderCard();
     }
 
     function applyPreset(key) {
-      const preset = PRESETS[key];
-      if (!preset) return;
-      document.getElementById('subtitle-input').value = preset.subtitle || '';
-      document.getElementById('main-text').value = preset.text;
-      document.getElementById('author-input').value = preset.author;
-
-      if (preset.theme) {
-        setTheme(preset.theme);
-      }
-      handleContentChange();
+      const p = PRESETS[key];
+      if (!p) return;
+      document.getElementById('title-input').value = p.title || '';
+      document.getElementById('body-input').value = p.body || '';
+      document.getElementById('source-input').value = p.source || '';
+      if (p.style) selectStyle(p.style);
+      handleBodyChange();
     }
 
-    function setRatio(ratio) {
+    function selectRatio(ratio) {
       state.ratio = ratio;
       document.querySelectorAll('.ratio-btn').forEach(btn => {
         if (btn.dataset.ratio === ratio) {
@@ -702,38 +940,38 @@
       renderCard();
     }
 
-    function handleAutoScaleToggle() {
-      state.autoScale = document.getElementById('auto-scale-toggle').checked;
+    function toggleAutoScale() {
+      state.autoScale = document.getElementById('auto-scale-checkbox').checked;
       renderCard();
     }
 
-    function setFontScalePreset(preset) {
-      state.sizePreset = preset;
-      document.querySelectorAll('.size-preset-btn').forEach(btn => {
+    function selectFontPreset(preset) {
+      state.fontPreset = preset;
+      document.querySelectorAll('.font-preset-btn').forEach(btn => {
         if (btn.dataset.size === preset) {
-          btn.className = 'size-preset-btn px-2.5 py-1 rounded-md text-xs font-medium bg-white text-editorial-ink shadow-2xs transition';
+          btn.className = 'font-preset-btn px-2.5 py-1 rounded-md text-xs font-medium bg-white text-editorial-ink shadow-2xs transition';
         } else {
-          btn.className = 'size-preset-btn px-2.5 py-1 rounded-md text-xs font-medium text-stone-600 hover:text-editorial-ink transition';
+          btn.className = 'font-preset-btn px-2.5 py-1 rounded-md text-xs font-medium text-stone-600 hover:text-editorial-ink transition';
         }
       });
       renderCard();
     }
 
-    function handleContentChange() {
-      const raw = document.getElementById('main-text').value;
-      const cleanLen = raw.replace(/==/g, '').trim().length;
-      document.getElementById('char-count').textContent = cleanLen;
+    function handleBodyChange() {
+      const raw = document.getElementById('body-input').value;
+      const cleanLength = raw.replace(/==/g, '').trim().length;
+      document.getElementById('char-count').textContent = cleanLength;
       renderCard();
     }
 
-    function wrapSelectionWithHighlight() {
-      const textarea = document.getElementById('main-text');
+    function wrapHighlight() {
+      const textarea = document.getElementById('body-input');
       const start = textarea.selectionStart;
       const end = textarea.selectionEnd;
       const text = textarea.value;
 
       if (start === end) {
-        showToast('請先在文字框內反白選取想標記重點的句子');
+        showToast('請先在文字框內反白選取想標記重點的文字');
         return;
       }
 
@@ -747,83 +985,19 @@
         textarea.value = before + '==' + selected + '==' + after;
       }
 
-      handleContentChange();
-      showToast('已標記重點螢光劃線');
+      handleBodyChange();
+      showToast('已套用螢光重點標記');
     }
 
-    function clearAllHighlights() {
-      const textarea = document.getElementById('main-text');
+    function clearHighlights() {
+      const textarea = document.getElementById('body-input');
       textarea.value = textarea.value.replace(/==/g, '');
-      handleContentChange();
+      handleBodyChange();
       showToast('已清除所有重點標記');
     }
 
     // ==========================================
-    // 4. Pro 單次買斷解鎖互動體驗
-    // ==========================================
-    function toggleProState() {
-      if (!state.isPro) {
-        openProModal();
-      } else {
-        state.isPro = false;
-        updateProUI();
-        showToast('已切換回免費版體驗模式');
-      }
-    }
-
-    function openProModal() {
-      const modal = document.getElementById('pro-modal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-
-    function closeProModal() {
-      const modal = document.getElementById('pro-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    function activateProDemo() {
-      state.isPro = true;
-      closeProModal();
-      updateProUI();
-      showToast('已解鎖 WordJoy Pro：全風格開放、無浮水印與 3x 超清匯出！');
-    }
-
-    function toggleCustomBrandInput() {
-      const hideWatermark = document.getElementById('hide-watermark-toggle').checked;
-      const wrap = document.getElementById('custom-brand-input-wrap');
-      if (hideWatermark) {
-        wrap.classList.add('hidden');
-      } else {
-        wrap.classList.remove('hidden');
-      }
-      renderCard();
-    }
-
-    function updateProUI() {
-      const btn = document.getElementById('pro-status-btn');
-      const label = document.getElementById('pro-badge-label');
-      const proBox = document.getElementById('pro-custom-watermark-box');
-      const qualityHint = document.getElementById('export-quality-hint');
-
-      if (state.isPro) {
-        btn.className = 'flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold transition-all border border-emerald-300 bg-emerald-50 text-emerald-900 hover:bg-emerald-100';
-        label.textContent = 'WordJoy Pro 已啟用 (點此切回免費版)';
-        proBox.classList.remove('hidden');
-        qualityHint.textContent = '已啟用 3x 超清視網膜解析度';
-      } else {
-        btn.className = 'flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold transition-all border border-amber-300 bg-amber-50 text-amber-900 hover:bg-amber-100 shadow-2xs';
-        label.textContent = '模擬 Pro 單次買斷解鎖 (NT$99)';
-        proBox.classList.add('hidden');
-        qualityHint.textContent = '目前為 2x 高清匯出';
-      }
-
-      setTheme(state.theme);
-    }
-
-    // ==========================================
-    // 5. 核心排版引擎：計算字級、解析螢光標記、渲染 9 種風格
+    // 5. 核心卡片排版引擎與動態定位半透明霧面鎖定遮罩
     // ==========================================
     function escapeHTML(str) {
       return str
@@ -834,230 +1008,269 @@
         .replace(/'/g, '&#39;');
     }
 
-    function formatParagraphs(rawText, highlightClass) {
+    function parseBodyHTML(rawText, hlClass) {
       const safe = escapeHTML(rawText.trim() || '在左側輸入文字，立即預覽雜誌與手帳排版效果...');
       const paragraphs = safe.split(/\n+/).filter(p => p.trim().length > 0);
       return paragraphs.map(p => {
-        const parsed = p.replace(/==(.+?)==/g, `<span class="${highlightClass}">$1</span>`);
-        return `<p>${parsed}</p>`;
+        const formatted = p.replace(/==(.+?)==/g, `<span class="${hlClass}">$1</span>`);
+        return `<p>${formatted}</p>`;
       }).join('');
     }
 
-    function computeFontSize(charCount) {
+    function calculateFontSize(charCount) {
       let base = 17;
       if (state.autoScale) {
         if (charCount <= 30) base = 22;
         else if (charCount <= 65) base = 19;
-        else if (charCount <= 120) base = 17;
+        else if (charCount <= 125) base = 17;
         else if (charCount <= 200) base = 15;
         else base = 14;
+
+        if (state.ratio === '1:1' && charCount > 95) {
+          base = Math.max(13, base - 1);
+        }
       }
 
-      if (state.sizePreset === 'large') base += 2;
-      if (state.sizePreset === 'xlarge') base += 4;
+      if (state.fontPreset === 'large') base += 2;
+      if (state.fontPreset === 'xlarge') base += 4;
       return base;
     }
 
-    function getWatermarkText() {
-      if (!state.isPro) {
-        return '好字在 WordJoy';
+    function getFormattedToday() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const d = String(now.getDate()).padStart(2, '0');
+      return `${y} / ${m} / ${d}`;
+    }
+
+    function getFrostedLockHTML() {
+      const meta = STYLES[state.style] || { isPro: false };
+      if (!meta.isPro || state.isPro) return '';
+
+      return `
+        <div id="pro-frosted-lock" style="top: 34%;" onclick="openUnlockModal()" title="點擊前往 IG @onyou.hub 免費領取解鎖碼">
+          <div class="w-full h-full flex flex-col items-center justify-center px-5 pb-3 pt-6">
+            <div class="w-full max-w-[268px] bg-white/88 backdrop-blur-md border border-stone-200/90 rounded-2xl p-3.5 shadow-[0_12px_28px_-6px_rgba(24,24,27,0.16)] text-center flex flex-col items-center">
+              <div class="relative w-9 h-9 rounded-xl bg-[#18181B] flex items-center justify-center shadow-xs mb-2">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none">
+                  <path d="M9.9 6.2C8.1 6.7 6.9 8.2 6.9 10.1C6.9 11.4 7.8 12.3 9.0 12.3C10.1 12.3 10.9 11.5 10.9 10.4C10.9 9.4 10.2 8.7 9.2 8.7C8.9 8.7 8.6 8.8 8.4 8.9C8.6 7.9 9.3 7.1 10.3 6.7L9.9 6.2Z" fill="#FDE047" />
+                  <path d="M16.1 6.2C14.3 6.7 13.1 8.2 13.1 10.1C13.1 11.4 14.0 12.3 15.2 12.3C16.3 12.3 17.1 11.5 17.1 10.4C17.1 9.4 16.4 8.7 15.4 8.7C15.1 8.7 14.8 8.8 14.6 8.9C14.8 7.9 15.5 7.1 16.5 6.7L16.1 6.2Z" fill="#FDE047" />
+                  <path d="M6.3 15.4C9.5 17.9 14.3 17.6 17.7 14.3" stroke="#FDE047" stroke-width="2.6" stroke-linecap="round" />
+                </svg>
+                <span class="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-amber-400 text-[#18181B] flex items-center justify-center text-[9px] font-bold shadow-2xs border border-white">🔒</span>
+              </div>
+
+              <div class="font-serif font-bold text-[13px] text-editorial-ink tracking-tight">PRO 限定風格預覽</div>
+              <p class="text-[10.5px] text-editorial-muted mt-0.5 leading-snug">僅露出前兩行預覽 · 領碼解鎖完整版面</p>
+
+              <span class="mt-2.5 w-full py-1.5 px-3 rounded-full bg-[#18181B] hover:bg-stone-800 text-white font-semibold text-[11px] shadow-xs transition">
+                🎁 前往 IG 免費領取解鎖碼
+              </span>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function positionFrostedLock() {
+      const cardEl = document.getElementById('capture-card');
+      const lockEl = document.getElementById('pro-frosted-lock');
+      const bodyEl = cardEl ? cardEl.querySelector('.card-body-content') : null;
+      if (!cardEl || !lockEl || !bodyEl) return;
+
+      const cardHeight = cardEl.offsetHeight || 475;
+      const bodyStyle = window.getComputedStyle(bodyEl);
+      const fontSizePx = parseFloat(bodyStyle.fontSize) || 17;
+      let lineHeightPx = parseFloat(bodyStyle.lineHeight);
+      if (isNaN(lineHeightPx)) {
+        lineHeightPx = fontSizePx * 1.8;
       }
-      const hide = document.getElementById('hide-watermark-toggle').checked;
-      if (hide) return '';
-      const custom = document.getElementById('custom-watermark-text').value.trim();
-      return custom || '';
+
+      const cardRect = cardEl.getBoundingClientRect();
+      const bodyRect = bodyEl.getBoundingClientRect();
+      const scale = cardEl.offsetWidth > 0 ? (cardRect.width / cardEl.offsetWidth) : 1;
+      const relativeBodyTop = scale > 0 ? (bodyRect.top - cardRect.top) / scale : bodyEl.offsetTop;
+
+      const rawTopPx = relativeBodyTop + lineHeightPx * 2.05;
+      const minTopPx = cardHeight * 0.28;
+      const maxTopPx = cardHeight * 0.48;
+      const clampedTopPx = Math.max(minTopPx, Math.min(maxTopPx, rawTopPx));
+
+      lockEl.style.top = `${Math.round(clampedTopPx)}px`;
     }
 
     function renderCard() {
       const cardEl = document.getElementById('capture-card');
-      const rawText = document.getElementById('main-text').value;
-      const subtitle = escapeHTML(document.getElementById('subtitle-input').value.trim());
-      const author = escapeHTML(document.getElementById('author-input').value.trim() || '好字在筆記');
-      const cleanLen = rawText.replace(/==/g, '').trim().length;
-      const fontSize = computeFontSize(cleanLen);
+      const title = escapeHTML(document.getElementById('title-input').value.trim());
+      const rawBody = document.getElementById('body-input').value;
+      const source = escapeHTML(document.getElementById('source-input').value.trim() || '好字在筆記');
+      const cleanLength = rawBody.replace(/==/g, '').trim().length;
+      const fontSize = calculateFontSize(cleanLength);
       const lineHeight = fontSize >= 20 ? '1.68' : '1.8';
-      const watermark = getWatermarkText();
+      const freeSignature = state.isPro ? '' : '好字在 WordJoy';
+      const todayFormatted = getFormattedToday();
 
-      document.getElementById('font-size-display').textContent = `${fontSize}px`;
+      document.getElementById('computed-font-label').textContent = `${fontSize}px`;
 
-      // 設定外框尺寸比例
       const width = 380;
       let minHeight = 475; // 4:5
       if (state.ratio === '9:16') minHeight = 675;
       if (state.ratio === '1:1') minHeight = 380;
       cardEl.style.width = `${width}px`;
       cardEl.style.minHeight = `${minHeight}px`;
+      cardEl.style.padding = '';
 
-      const scaleFactorLabel = state.isPro ? '3x 超清' : '2x 高清';
-      document.getElementById('preview-meta-spec').textContent = `${state.ratio} · ${scaleFactorLabel}`;
+      const resLabel = state.isPro ? '3x 超清' : '2x 高清';
+      document.getElementById('active-meta-badge').textContent = `${state.ratio} · ${resLabel}`;
 
-      // --------------------------------------------------
-      // 風格 1：精裝書頁風 (Hardcover Literary) [免費]
-      // --------------------------------------------------
-      if (state.theme === 'book') {
-        cardEl.className = 'relative overflow-hidden select-none shadow-[0_24px_54px_-12px_rgba(45,38,28,0.22)] paper-texture text-[#1C1B19] p-5 sm:p-6 flex flex-col justify-between';
-        const bodyHTML = formatParagraphs(rawText, 'hl-book');
+      // 1. 精裝書頁風 (Free)
+      if (state.style === 'book') {
+        cardEl.className = 'relative overflow-hidden select-none shadow-[0_24px_54px_-12px_rgba(45,38,28,0.22)] style-book text-[#18181B] p-5 sm:p-6 flex flex-col justify-between';
+        const bodyHTML = parseBodyHTML(rawBody, 'hl-book');
         cardEl.innerHTML = `
           <div class="flex-1 border border-[#DED5C3] p-5 sm:p-6 flex flex-col justify-between">
             <div class="flex items-center justify-between border-b border-[#E5DEC9] pb-2.5 mb-4">
-              <span class="font-mono text-[10px] tracking-[0.16em] uppercase text-[#8C8270] truncate max-w-[210px]">${subtitle || 'LITERARY EDITION'}</span>
+              <span class="font-mono text-[10px] tracking-[0.15em] uppercase text-[#8C8270] truncate max-w-[215px]">${title || 'LITERARY EDITION'}</span>
               <span class="font-mono text-[10px] text-[#8C8270] shrink-0">p. 01</span>
             </div>
-            <div class="my-auto py-2 font-serif text-[#24211C] space-y-4 tracking-wide" style="font-size: ${fontSize}px; line-height: ${lineHeight};">
+            <div class="card-body-content my-auto py-2 font-serif text-[#24211C] space-y-4 tracking-wide" style="font-size: ${fontSize}px; line-height: ${lineHeight};">
               ${bodyHTML}
             </div>
             <div class="mt-6 pt-3 border-t border-[#E5DEC9] flex items-center justify-between gap-2">
-              <span class="font-serif font-bold text-xs text-[#44403C] truncate">§ ${author}</span>
-              ${watermark ? `<span class="font-mono text-[9px] text-[#9C9280] shrink-0">${watermark}</span>` : ''}
+              <span class="font-serif font-bold text-xs text-[#44403C] truncate">§ ${source}</span>
+              ${freeSignature ? `<span class="font-mono text-[9px] text-[#9C9280] shrink-0">${freeSignature}</span>` : ''}
             </div>
           </div>
         `;
       }
 
-      // --------------------------------------------------
-      // 風格 2：極簡深色視窗 (Minimal Dark Window) [免費]
-      // --------------------------------------------------
-      else if (state.theme === 'dark') {
+      // 2. 極簡深色視窗 (Free)
+      else if (state.style === 'dark') {
         cardEl.className = 'relative overflow-hidden select-none shadow-[0_24px_54px_-12px_rgba(0,0,0,0.45)] bg-[#18181B] text-[#F4F4F5] p-6 sm:p-7 flex flex-col justify-between border border-white/10';
-        const bodyHTML = formatParagraphs(rawText, 'hl-dark');
+        const bodyHTML = parseBodyHTML(rawBody, 'hl-dark');
         cardEl.innerHTML = `
           <div class="flex items-center justify-between border-b border-white/10 pb-3 mb-4">
             <div class="flex items-center gap-1.5">
-              <span class="w-2.5 h-2.5 rounded-full bg-[#FF5F56]"></span>
-              <span class="w-2.5 h-2.5 rounded-full bg-[#FFBD2E]"></span>
-              <span class="w-2.5 h-2.5 rounded-full bg-[#27C93F]"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-zinc-500"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-zinc-600"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-zinc-700"></span>
             </div>
-            <span class="font-mono text-[10px] tracking-[0.14em] text-zinc-400 truncate max-w-[200px]">${subtitle || 'NOTE.MD'}</span>
+            <span class="font-mono text-[10px] tracking-[0.14em] text-zinc-400 truncate max-w-[210px]">${title || 'NOTE.MD'}</span>
           </div>
-          <div class="my-auto py-2 font-sans text-[#F4F4F5] space-y-4 tracking-wide" style="font-size: ${fontSize}px; line-height: ${lineHeight};">
+          <div class="card-body-content my-auto py-2 font-sans text-[#F4F4F5] space-y-4 tracking-wide" style="font-size: ${fontSize}px; line-height: ${lineHeight};">
             ${bodyHTML}
           </div>
           <div class="mt-6 pt-3 border-t border-white/10 flex items-center justify-between gap-2">
-            <span class="font-sans text-xs font-medium text-zinc-300 truncate">${author}</span>
-            ${watermark ? `<span class="font-mono text-[9px] text-zinc-500 shrink-0">${watermark}</span>` : ''}
+            <span class="font-sans text-xs font-medium text-zinc-300 truncate">${source}</span>
+            ${freeSignature ? `<span class="font-mono text-[9px] text-zinc-500 shrink-0">${freeSignature}</span>` : ''}
           </div>
         `;
       }
 
-      // --------------------------------------------------
-      // 風格 3：點陣手帳紙風 (Dotted Bullet Journal) [免費]
-      // --------------------------------------------------
-      else if (state.theme === 'dotted') {
-        cardEl.className = 'relative overflow-hidden select-none shadow-[0_24px_54px_-12px_rgba(50,45,35,0.2)] dotted-journal-paper text-[#22201D] pl-11 pr-6 py-6 flex flex-col justify-between';
-        const bodyHTML = formatParagraphs(rawText, 'hl-dotted');
+      // 3. 點陣手帳紙風 (Free) — 輕盈暖米白點陣與淡珊瑚粉直線裝訂線
+      else if (state.style === 'bullet') {
+        cardEl.className = 'relative overflow-hidden select-none shadow-[0_24px_54px_-12px_rgba(50,45,35,0.2)] style-dot text-[#1F1C19] flex flex-col justify-between';
+        cardEl.style.padding = '34px 34px 30px 56px';
+        const bodyHTML = parseBodyHTML(rawBody, 'hl-dot');
         cardEl.innerHTML = `
-          <div class="absolute inset-y-0 left-7 w-[1.5px] bg-rose-400/25 pointer-events-none"></div>
-          <div class="flex items-center justify-between border-b border-[#DEDAD2] pb-2.5 mb-4">
-            <span class="font-mono font-semibold text-[10px] tracking-[0.18em] text-[#78716C]">BULLET NOTE</span>
-            <span class="font-mono text-[10px] text-[#78716C] truncate max-w-[175px]">${subtitle || '2026 / 12 / 16'}</span>
+          <!-- 左側輕透珊瑚粉紅直線裝訂線 -->
+          <div style="position: absolute; top: 0; bottom: 0; left: 36px; width: 1.5px; background: rgba(226, 152, 148, 0.32); pointer-events: none;"></div>
+
+          <!-- 頂部 BULLET NOTE 標頭與實心底線 -->
+          <div style="border-bottom: 1px solid rgba(168, 160, 145, 0.38);" class="flex items-center justify-between pb-3 mb-5 gap-2">
+            <span style="font-size: 11px; letter-spacing: 0.14em; color: #7D766B;" class="font-mono font-semibold uppercase shrink-0">BULLET NOTE</span>
+            <span style="font-size: 12px; color: #6F695F;" class="font-sans truncate max-w-[180px]">${title || todayFormatted}</span>
           </div>
-          <div class="my-auto py-2 font-serif text-[#22201D] space-y-4 tracking-wide" style="font-size: ${fontSize}px; line-height: 1.85;">
+
+          <!-- 主內文區域 -->
+          <div class="card-body-content my-auto py-1 font-serif text-[#1F1C19] space-y-5 tracking-wide" style="font-size: ${fontSize}px; line-height: 1.9;">
             ${bodyHTML}
           </div>
-          <div class="mt-6 pt-3 border-t border-dashed border-[#CFCAC0] flex items-center justify-between gap-2">
-            <span class="font-serif font-semibold text-xs text-[#44403C] truncate">— ${author}</span>
-            ${watermark ? `<span class="font-mono text-[9px] text-[#9C968B] shrink-0">${watermark}</span>` : ''}
+
+          <!-- 底部虛線與署名列 -->
+          <div style="border-top: 1px dashed rgba(168, 160, 145, 0.45);" class="mt-6 pt-3.5 flex items-center justify-between gap-2">
+            <span style="color: #5E5850;" class="font-serif font-semibold text-xs truncate">— ${source}</span>
+            ${freeSignature ? `<span style="color: #9C968C;" class="font-sans text-[11px] shrink-0">${freeSignature}</span>` : ''}
           </div>
         `;
       }
 
-      // --------------------------------------------------
-      // 風格 4：暖黃便條紙風 (Warm Sticky Note) [PRO]
-      // --------------------------------------------------
-      else if (state.theme === 'sticky') {
-        cardEl.className = 'relative overflow-hidden select-none shadow-[0_24px_54px_-12px_rgba(60,50,20,0.22)] bg-[#EAE8E1] text-[#292524] p-6 flex flex-col justify-center';
-        const bodyHTML = formatParagraphs(rawText, 'hl-sticky');
+      // 4. 暖黃便條紙風 (Free)
+      else if (state.style === 'sticky') {
+        cardEl.className = 'relative overflow-hidden select-none shadow-[0_24px_54px_-12px_rgba(65,50,20,0.22)] bg-[#FEF9E3] text-[#3E2723] flex flex-col justify-between border border-[#F3E5AB]';
+        const bodyHTML = parseBodyHTML(rawBody, 'hl-note');
         cardEl.innerHTML = `
-          <div class="flex-1 bg-[#FEF9C3] border border-[#FDE047] shadow-[0_14px_30px_-6px_rgba(60,50,20,0.16)] px-6 pt-6 pb-5 flex flex-col justify-between relative rounded-[4px]">
-            <div class="w-24 h-5 washi-tape mx-auto -mt-8 mb-3 -rotate-1 rounded-[1px]"></div>
-            <div class="flex items-center justify-between border-b border-dashed border-amber-500/50 pb-2.5 mb-4">
-              <span class="font-mono font-bold text-[10px] tracking-[0.15em] text-amber-900">MEMO · NOTE</span>
-              <span class="font-mono text-[10px] text-amber-800 truncate max-w-[170px]">${subtitle || '2026 / 12 / 16'}</span>
+          <div class="h-3.5 w-full bg-[#F5E49C] border-b border-[#E8D27C]"></div>
+          <div class="flex-1 px-6 sm:px-7 py-5 flex flex-col justify-between">
+            <div class="flex items-center justify-between border-b border-dashed border-[#D6C174] pb-2.5 mb-4">
+              <span class="font-mono font-semibold text-[10px] tracking-[0.16em] text-[#8D6E32]">STICKY PAD</span>
+              <span class="font-mono text-[10px] text-[#8D6E32] truncate max-w-[185px]">${title || todayFormatted}</span>
             </div>
-            <div class="my-auto py-2 font-serif text-[#292524] space-y-4 tracking-wide" style="font-size: ${fontSize}px; line-height: ${lineHeight};">
+            <div class="card-body-content my-auto py-2 font-serif text-[#3E2723] space-y-4 tracking-wide" style="font-size: ${fontSize}px; line-height: ${lineHeight};">
               ${bodyHTML}
             </div>
-            <div class="mt-6 pt-3 border-t border-dashed border-amber-500/50 flex items-center justify-between gap-2">
-              <span class="font-serif font-bold text-xs text-amber-950 truncate">— ${author}</span>
-              ${watermark ? `<span class="font-mono text-[9px] text-amber-800/80 shrink-0">${watermark}</span>` : ''}
+            <div class="mt-6 pt-3 border-t border-dashed border-[#D6C174] flex items-center justify-between gap-2">
+              <span class="font-serif font-bold text-xs text-[#4E342E] truncate">— ${source}</span>
+              ${freeSignature ? `<span class="font-mono text-[9px] text-[#9E8247] shrink-0">${freeSignature}</span>` : ''}
             </div>
           </div>
         `;
       }
 
-      // --------------------------------------------------
-      // 風格 5：雜誌專訪 Q&A (Editorial Interview) [PRO]
-      // --------------------------------------------------
-      else if (state.theme === 'interview') {
-        cardEl.className = 'relative overflow-hidden select-none shadow-[0_24px_54px_-12px_rgba(30,25,20,0.2)] bg-[#FCFBF9] text-[#1C1917] p-7 flex flex-col justify-between border border-stone-200';
-        const lines = rawText.trim().split(/\n+/).filter(l => l.trim().length > 0);
-        let questionText = subtitle;
-        let answerLines = lines;
-
-        if (lines.length >= 2 && /^(Q[:：]|問[:：])/i.test(lines[0])) {
-          questionText = escapeHTML(lines[0].replace(/^(Q[:：]|問[:：])\s*/i, ''));
-          answerLines = lines.slice(1).map(l => l.replace(/^(A[:：]|答[:：])\s*/i, ''));
-        }
-
-        const answerHTML = formatParagraphs(answerLines.join('\n'), 'hl-interview');
+      // 5. 雜誌專訪 Q&A (PRO)
+      else if (state.style === 'magazine') {
+        cardEl.className = 'relative overflow-hidden select-none shadow-[0_24px_54px_-12px_rgba(30,25,20,0.2)] bg-[#FCFBF9] text-[#18181B] p-6 sm:p-7 flex flex-col justify-between border border-stone-200';
+        const bodyHTML = parseBodyHTML(rawBody, 'hl-magazine');
         cardEl.innerHTML = `
-          <div class="flex items-center justify-between border-b border-stone-200 pb-3 mb-4">
-            <span class="font-mono text-[10px] font-semibold tracking-[0.2em] text-amber-700 uppercase">INTERVIEW · Q&amp;A</span>
-            <span class="font-mono text-[10px] text-stone-400">DIALOGUE</span>
+          <div>
+            <div class="flex items-center justify-between border-b border-stone-200 pb-2.5 mb-3">
+              <span class="font-mono text-[10px] font-semibold tracking-[0.18em] text-[#B85D3B]">ISSUE · INTERVIEW</span>
+              <span class="font-mono text-[10px] text-stone-400">EDITORIAL</span>
+            </div>
+            <h2 class="font-serif font-bold text-base text-stone-900 leading-snug mb-3">${title || '專訪精選摘錄'}</h2>
           </div>
 
-          <div class="my-auto py-1">
-            <div class="font-display font-bold text-5xl leading-none text-amber-600/25 mb-1 select-none">“</div>
-            ${questionText ? `
-              <div class="mb-4 pl-3 border-l-2 border-amber-500">
-                <span class="font-mono text-[10px] font-bold text-amber-700 block mb-0.5">QUESTION</span>
-                <p class="font-sans font-bold text-xs sm:text-sm text-stone-600 leading-relaxed">${questionText}</p>
-              </div>
-            ` : ''}
-            <div class="font-serif font-semibold text-[#1C1917] space-y-3.5 tracking-wide" style="font-size: ${fontSize}px; line-height: ${lineHeight};">
-              ${answerHTML}
-            </div>
+          <div class="card-body-content my-auto pl-3.5 border-l-2 border-[#B85D3B] font-serif text-[#18181B] space-y-3.5 tracking-wide" style="font-size: ${fontSize}px; line-height: ${lineHeight};">
+            ${bodyHTML}
           </div>
 
           <div class="mt-6 pt-3 border-t border-stone-200 flex items-center justify-between gap-2">
-            <span class="font-sans font-bold text-xs text-stone-800 truncate">${author}</span>
-            ${watermark ? `<span class="font-mono text-[9px] text-stone-400 shrink-0">${watermark}</span>` : ''}
+            <span class="font-sans font-bold text-xs text-stone-800 truncate">${source}</span>
+            <span class="font-mono text-[9px] text-stone-400 shrink-0">Q&amp;A ARCHIVE</span>
           </div>
         `;
       }
 
-      // --------------------------------------------------
-      // 風格 6：熱感應小票風 (Thermal Receipt) [PRO]
-      // --------------------------------------------------
-      else if (state.theme === 'receipt') {
-        cardEl.className = 'relative overflow-hidden select-none shadow-[0_24px_54px_-12px_rgba(30,30,30,0.24)] bg-[#E4E2DA] text-[#1C1917] p-5 flex flex-col justify-center';
-        const bodyHTML = formatParagraphs(rawText, 'hl-receipt');
-        const zigZagTop = `<svg class="w-full h-2.5 text-[#F8F8F6] block" viewBox="0 0 120 10" preserveAspectRatio="none"><polygon fill="currentColor" points="0,10 5,0 10,10 15,0 20,10 25,0 30,10 35,0 40,10 45,0 50,10 55,0 60,10 65,0 70,10 75,0 80,10 85,0 90,10 95,0 100,10 105,0 110,10 115,0 120,10"/></svg>`;
-        const zigZagBottom = `<svg class="w-full h-2.5 text-[#F8F8F6] block" viewBox="0 0 120 10" preserveAspectRatio="none"><polygon fill="currentColor" points="0,0 5,10 10,0 15,10 20,0 25,10 30,0 35,10 40,0 45,10 50,0 55,10 60,0 65,10 70,0 75,10 80,0 85,10 90,0 95,10 100,0 105,10 110,0 115,10 120,0"/></svg>`;
+      // 6. 熱感應小票風 (PRO) — 亮螢光黃畫線
+      else if (state.style === 'receipt') {
+        cardEl.className = 'relative overflow-hidden select-none shadow-[0_24px_54px_-12px_rgba(30,30,30,0.24)] bg-[#E4E2DA] text-[#18181B] p-5 flex flex-col justify-center';
+        const bodyHTML = parseBodyHTML(rawBody, 'hl-receipt');
+        const zigZagTop = `<svg class="w-full h-2.5 text-[#F9F9F8] block" viewBox="0 0 120 10" preserveAspectRatio="none"><polygon fill="currentColor" points="0,10 5,0 10,10 15,0 20,10 25,0 30,10 35,0 40,10 45,0 50,10 55,0 60,10 65,0 70,10 75,0 80,10 85,0 90,10 95,0 100,10 105,0 110,10 115,0 120,10"/></svg>`;
+        const zigZagBottom = `<svg class="w-full h-2.5 text-[#F9F9F8] block" viewBox="0 0 120 10" preserveAspectRatio="none"><polygon fill="currentColor" points="0,0 5,10 10,0 15,10 20,0 25,10 30,0 35,10 40,0 45,10 50,0 55,10 60,0 65,10 70,0 75,10 80,0 85,10 90,0 95,10 100,0 105,10 110,0 115,10 120,0"/></svg>`;
 
         cardEl.innerHTML = `
           <div class="flex-1 flex flex-col drop-shadow-[0_10px_20px_rgba(0,0,0,0.12)]">
             ${zigZagTop}
-            <div class="flex-1 receipt-paper px-6 py-5 flex flex-col justify-between">
-              <div class="text-center border-b border-dashed border-stone-400 pb-3 mb-4">
-                <div class="font-mono font-bold text-xs tracking-[0.2em] text-stone-900">WORDJOY RECEIPT</div>
-                <div class="font-mono text-[10px] text-stone-500 mt-1">${subtitle || 'DATE: 2026-12-16 · #0042'}</div>
+            <div class="flex-1 style-receipt-paper px-6 py-5 flex flex-col justify-between">
+              <div class="border-b border-dashed border-stone-400 pb-3 mb-4">
+                <div class="flex items-center justify-between font-mono text-[10px] text-stone-500">
+                  <span>DATE: ${todayFormatted.replace(/\s\/\s/g, '-')}</span>
+                  <span>NO. #0042</span>
+                </div>
+                <div class="font-mono font-bold text-xs text-stone-900 mt-1 truncate">ITEM: ${title || 'WORDJOY NOTE'}</div>
               </div>
 
-              <div class="my-auto py-2 font-mono text-stone-800 space-y-3.5" style="font-size: ${Math.max(13, fontSize - 1)}px; line-height: 1.75;">
+              <div class="card-body-content my-auto py-1 font-mono text-stone-800 space-y-3.5" style="font-size: ${Math.max(13, fontSize - 1)}px; line-height: 1.75;">
                 ${bodyHTML}
               </div>
 
               <div class="mt-6 pt-3 border-t border-dashed border-stone-400 space-y-2.5">
                 <div class="flex items-center justify-between font-mono text-[11px] font-semibold text-stone-800">
                   <span>SOURCE</span>
-                  <span class="truncate max-w-[190px]">${author}</span>
+                  <span class="truncate max-w-[190px]">${source}</span>
                 </div>
-                <div class="h-6 w-full opacity-75" style="background: repeating-linear-gradient(90deg, #1C1917 0px, #1C1917 2px, transparent 2px, transparent 4px, #1C1917 4px, #1C1917 5px, transparent 5px, transparent 9px);"></div>
-                <div class="flex items-center justify-between font-mono text-[9px] text-stone-500">
-                  <span>THANK YOU FOR READING</span>
-                  ${watermark ? `<span>${watermark}</span>` : '<span>***</span>'}
-                </div>
+                <div class="h-6 w-full opacity-80" style="background: repeating-linear-gradient(90deg, #18181B 0px, #18181B 2px, transparent 2px, transparent 4px, #18181B 4px, #18181B 5px, transparent 5px, transparent 9px);"></div>
               </div>
             </div>
             ${zigZagBottom}
@@ -1065,155 +1278,166 @@
         `;
       }
 
-      // --------------------------------------------------
-      // 風格 7：手寫橫線信箋 (Handwritten Ruled Letter) [PRO]
-      // --------------------------------------------------
-      else if (state.theme === 'letter') {
-        cardEl.className = 'relative overflow-hidden select-none shadow-[0_24px_54px_-12px_rgba(65,50,40,0.2)] letter-ruled-paper text-[#2C221E] p-7 flex flex-col justify-between border border-[#E5DDD0]';
-        const bodyHTML = formatParagraphs(rawText, 'hl-letter');
+      // 7. 手寫橫線信箋 (PRO) — 最上方小標顯示當日日期 (取代 LETTER & ESSAY)，右側保持乾淨留白
+      else if (state.style === 'letter') {
+        cardEl.className = 'relative overflow-hidden select-none shadow-[0_24px_54px_-12px_rgba(65,50,40,0.2)] style-letter text-[#2C221E] p-7 flex flex-col justify-between border border-[#E5DDD0]';
+        const bodyHTML = parseBodyHTML(rawBody, 'hl-letter');
         cardEl.innerHTML = `
-          <div class="flex items-start justify-between gap-3 mb-4">
-            <div class="pt-1">
-              <span class="font-mono text-[10px] tracking-[0.16em] text-[#9A7B6A] block">LETTER &amp; ESSAY</span>
-              <span class="font-serif font-bold text-sm text-[#3E2F29] mt-1 block">${subtitle || '致 正在閱讀的你：'}</span>
-            </div>
-            <div class="w-12 h-14 border border-dashed border-[#B85D3B]/70 rounded-[3px] p-1 flex flex-col items-center justify-center text-[#B85D3B] bg-[#FAF4EC]/80 shrink-0">
-              <span class="font-display italic font-bold text-xs">WJ</span>
-              <span class="font-mono text-[8px] mt-0.5">POST</span>
-            </div>
+          <div class="pb-3.5 mb-4 border-b border-[#E2D7C7]/80">
+            <span class="font-mono text-[11px] font-medium tracking-[0.14em] text-[#8A6D5E] block" style="font-variant-numeric: tabular-nums;">${todayFormatted}</span>
+            <span class="font-serif font-bold text-sm text-[#3E2F29] mt-1.5 block truncate">${title || '致 正在閱讀的你：'}</span>
           </div>
 
-          <div class="my-auto py-1 font-serif text-[#2C221E] space-y-4 tracking-wide" style="font-size: ${fontSize}px; line-height: 1.88;">
+          <div class="card-body-content my-auto py-1 font-serif text-[#2C221E] space-y-4 tracking-wide" style="font-size: ${fontSize}px; line-height: 1.84;">
             ${bodyHTML}
           </div>
 
           <div class="mt-6 pt-3 border-t border-[#E2D7C7] flex items-center justify-between gap-2">
-            ${watermark ? `<span class="font-mono text-[9px] text-[#A89687] shrink-0">${watermark}</span>` : '<span></span>'}
-            <span class="font-serif font-bold text-xs text-[#4A3831] truncate">—— ${author}</span>
+            <span class="font-mono text-[9px] text-[#A89687] shrink-0">好字在 WordJoy</span>
+            <span class="font-serif font-bold text-xs text-[#4A3831] truncate">— ${source}</span>
           </div>
         `;
       }
 
-      // --------------------------------------------------
-      // 風格 8：迴紋針方格便箋 (Paperclip Cream Grid Notepad) [PRO]
-      // --------------------------------------------------
-      else if (state.theme === 'handgrid') {
+      // 8. 迴紋針方格便箋 (PRO)
+      else if (state.style === 'handgrid') {
         cardEl.className = 'relative overflow-hidden select-none shadow-[0_24px_54px_-12px_rgba(70,60,45,0.16)] bg-[#F6F4EE] text-[#181614] p-6 flex flex-col justify-center';
-        const bodyHTML = formatParagraphs(rawText, 'hl-handgrid');
-        const paperclipSVG = `
-          <svg class="absolute -top-3 left-6 w-6 h-12 pointer-events-none z-10" style="filter: drop-shadow(0 2px 3px rgba(75, 58, 30, 0.2));" viewBox="0 0 28 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+        const bodyHTML = parseBodyHTML(rawBody, 'hl-paperclip');
+        const clipSVG = `
+          <svg class="absolute -top-3 left-6 w-6 h-12 pointer-events-none z-10" style="filter: drop-shadow(0 2px 3px rgba(75, 58, 30, 0.22));" viewBox="0 0 28 56" fill="none">
             <defs>
-              <linearGradient id="brassClipGrad" x1="4" y1="2" x2="24" y2="52" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#DFC492" />
-                <stop offset="45%" stop-color="#B9965B" />
-                <stop offset="100%" stop-color="#8F6E38" />
+              <linearGradient id="champagneGoldClip" x1="4" y1="2" x2="24" y2="52" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#E5CC9B" />
+                <stop offset="48%" stop-color="#BA975C" />
+                <stop offset="100%" stop-color="#8C6B36" />
               </linearGradient>
             </defs>
-            <path d="M8.5 14V41.5C8.5 45.6421 11.8579 49 16 49C20.1421 49 23.5 45.6421 23.5 41.5V10.5C23.5 6.91015 20.5899 4 17 4C13.4101 4 10.5 6.91015 10.5 10.5V39C10.5 41.7614 12.7386 44 15.5 44C18.2614 44 20.5 41.7614 20.5 39V14" stroke="url(#brassClipGrad)" stroke-width="2.3" stroke-linecap="round" />
+            <path d="M8.5 14V41.5C8.5 45.6421 11.8579 49 16 49C20.1421 49 23.5 45.6421 23.5 41.5V10.5C23.5 6.91015 20.5899 4 17 4C13.4101 4 10.5 6.91015 10.5 10.5V39C10.5 41.7614 12.7386 44 15.5 44C18.2614 44 20.5 41.7614 20.5 39V14" stroke="url(#champagneGoldClip)" stroke-width="2.3" stroke-linecap="round" />
           </svg>
         `;
 
         cardEl.innerHTML = `
-          <!-- 圓角淡象牙白方格便箋本體 -->
-          <div class="flex-1 handgrid-paper rounded-[20px] border border-[#EAE3D2]/85 shadow-[0_10px_24px_-4px_rgba(85,72,50,0.09)] px-6 pt-5 pb-5 flex flex-col justify-between relative">
-            ${paperclipSVG}
-
-            <!-- 頂部留白避開迴紋針的精緻標頭 -->
+          <div class="flex-1 style-paperclip-memo rounded-[20px] border border-[#EAE3D2]/85 shadow-[0_10px_24px_-4px_rgba(85,72,50,0.09)] px-6 pt-5 pb-5 flex flex-col justify-between relative">
+            ${clipSVG}
             <div class="flex items-center justify-between pl-8 border-b border-[#EAE3D2]/75 pb-2.5 mb-4">
               <span class="font-mono text-[10px] tracking-[0.16em] uppercase text-[#8C7B60] font-semibold">GRID MEMO</span>
-              <span class="font-mono text-[10px] text-[#8C7B60] truncate max-w-[165px]">${subtitle || '2026 / 12 / 16'}</span>
+              <span class="font-mono text-[10px] text-[#8C7B60] truncate max-w-[165px]">${title || todayFormatted}</span>
             </div>
 
-            <!-- 方格便箋內文 -->
-            <div class="my-auto py-2 font-serif text-[#181614] space-y-4 tracking-wide" style="font-size: ${fontSize}px; line-height: 1.85;">
+            <div class="card-body-content my-auto py-2 font-serif text-[#181614] space-y-4 tracking-wide" style="font-size: ${fontSize}px; line-height: 1.84;">
               ${bodyHTML}
             </div>
 
-            <!-- 底部虛線署名欄 -->
             <div class="mt-6 pt-3 border-t border-dashed border-[#E2D9C6] flex items-center justify-between gap-2">
-              <span class="font-serif font-semibold text-xs text-[#3D3529] truncate">— ${author}</span>
-              ${watermark ? `<span class="font-mono text-[9px] text-[#9A8B72] shrink-0">${watermark}</span>` : ''}
+              <span class="font-serif font-semibold text-xs text-[#3D3529] truncate">— ${source}</span>
+              <span class="font-mono text-[9px] text-[#9A8B72] shrink-0">MEMO PAD</span>
             </div>
           </div>
         `;
       }
 
-      // --------------------------------------------------
-      // 風格 9：日式方眼手帳 (Japanese Techo Grid) [PRO]
-      // --------------------------------------------------
-      else if (state.theme === 'techo') {
-        cardEl.className = 'relative overflow-hidden select-none shadow-[0_24px_54px_-12px_rgba(45,40,35,0.2)] techo-grid-paper text-[#292524] px-6 pt-7 pb-6 flex flex-col justify-between';
-        const bodyHTML = formatParagraphs(rawText, 'hl-techo');
+      // 9. 日式方格手帳 (PRO) — 外層純色暖米灰底框 (#EFECE6 無點點) + 頂部斜貼條紋和紙膠帶 + 22px 方格內頁 + 完讀紅印章
+      else if (state.style === 'japanese') {
+        cardEl.className = 'relative overflow-hidden select-none shadow-[0_24px_54px_-12px_rgba(45,40,35,0.2)] style-grid-outer text-[#1E1C1A] flex flex-col justify-between';
+        const bodyHTML = parseBodyHTML(rawBody, 'hl-grid');
+
         cardEl.innerHTML = `
-          <!-- 頂部斜貼和紙膠帶 -->
-          <div class="w-24 h-5 washi-tape mx-auto -mt-9 mb-3 -rotate-2 rounded-[1px]"></div>
+          <!-- 內層方格手帳紙 -->
+          <div class="flex-1 style-grid-sheet relative px-6 pt-6 pb-5 flex flex-col justify-between">
+            <!-- 頂部置中斜貼條紋和紙膠帶 -->
+            <div class="style-grid-washi absolute -top-3 left-1/2 pointer-events-none"></div>
 
-          <!-- 手帳日期欄 -->
-          <div class="flex items-center justify-between border-b border-stone-300/80 pb-2.5 mb-4">
-            <span class="font-mono font-bold text-xs text-stone-700">2026 / 12 / 16</span>
-            <span class="text-[10px] px-2 py-0.5 rounded bg-rose-50 text-rose-700 border border-rose-200 font-medium truncate max-w-[160px]">${subtitle || '日常手記'}</span>
-          </div>
-
-          <!-- 手帳方格內文 -->
-          <div class="my-auto font-sans text-[#292524] space-y-4 tracking-wide" style="font-size: ${fontSize}px; line-height: ${lineHeight};">
-            ${bodyHTML}
-          </div>
-
-          <!-- 底部紅色完讀印章與署名 -->
-          <div class="mt-6 pt-3 border-t border-dashed border-stone-300 flex items-center justify-between gap-2">
-            <div class="flex items-center gap-2">
-              <span class="border border-rose-500 text-rose-600 font-serif font-bold text-[10px] px-1.5 py-0.5 rounded-[3px]">完讀</span>
-              <span class="text-xs font-semibold text-stone-700">${author}</span>
+            <!-- 頂部日期與柔粉圓角標題膠囊 -->
+            <div>
+              <div class="flex items-center justify-between gap-2 pb-3">
+                <span style="color: #2C2A29; font-size: 12px; font-variant-numeric: tabular-nums;" class="font-mono font-medium tracking-wider shrink-0">${todayFormatted}</span>
+                <span style="border: 1px solid rgba(214, 108, 116, 0.45); background: rgba(253, 242, 243, 0.75); color: #C84B55; border-radius: 6px; padding: 3px 10px; font-size: 11px; max-width: 55%;" class="font-sans font-medium truncate">${title || '日常手記'}</span>
+              </div>
+              <div style="border-bottom: 1px solid rgba(0, 0, 0, 0.1);"></div>
             </div>
-            ${watermark ? `<span class="font-mono text-[9px] text-stone-400">${watermark}</span>` : ''}
+
+            <!-- 手帳內文 -->
+            <div class="card-body-content my-auto py-3 font-sans text-[#1E1C1A] space-y-4 tracking-wide" style="font-size: ${fontSize}px; line-height: 1.85;">
+              ${bodyHTML}
+            </div>
+
+            <!-- 底部虛線與紅色「完讀」印章 -->
+            <div style="border-top: 1.5px dashed rgba(0, 0, 0, 0.12);" class="pt-3.5 flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2 min-w-0">
+                <span style="border: 1.2px solid #D65A62; color: #D65A62; border-radius: 4px; padding: 1px 6px; font-size: 11px; font-weight: 600;" class="font-serif shrink-0 leading-snug">完讀</span>
+                <span style="color: #2B2927;" class="font-sans font-semibold text-xs truncate">${source}</span>
+              </div>
+              <span style="color: #9E9A93; font-size: 11px;" class="font-sans shrink-0">好字在 WordJoy</span>
+            </div>
           </div>
         `;
+      }
+
+      // 若為未解鎖的 PRO 風格（第 5～9 款），附加半透明霧面漸層鎖定層並動態對齊第 2 行下方
+      const lockOverlay = getFrostedLockHTML();
+      if (lockOverlay) {
+        cardEl.insertAdjacentHTML('beforeend', lockOverlay);
+        positionFrostedLock();
       }
     }
 
     // ==========================================
-    // 6. 匯出高解析度 PNG 與一鍵下載完整網頁檔
+    // 6. 匯出高解析度 PNG (html2canvas)、純文字複製與匯出乾淨 index.html
     // ==========================================
-    async function exportCardToPNG() {
-      const targetNode = document.getElementById('capture-card');
-      const btn = document.getElementById('download-btn');
-      const btnText = document.getElementById('download-btn-text');
+    function handlePrimaryAction() {
+      const meta = STYLES[state.style] || { name: '精裝書頁風', isPro: false };
+      if (meta.isPro && !state.isPro) {
+        openUnlockModal();
+        return;
+      }
+      exportPNG();
+    }
 
-      if (typeof htmlToImage === 'undefined') {
+    async function exportPNG() {
+      const targetNode = document.getElementById('capture-card');
+      const btn = document.getElementById('primary-action-btn');
+      const btnText = document.getElementById('primary-action-text');
+
+      if (typeof html2canvas === 'undefined') {
         showToast('繪圖引擎載入中，請稍候再試');
         return;
       }
 
-      const pixelRatio = state.isPro ? 3 : 2;
+      const scaleFactor = state.isPro ? 3 : 2;
       const originalText = btnText.textContent;
 
       try {
         btn.disabled = true;
-        btnText.textContent = `正在生成 ${pixelRatio}x 高清圖卡...`;
+        btnText.textContent = `正在生成 ${scaleFactor}x 高清圖卡...`;
 
         if (document.fonts && document.fonts.ready) {
           await document.fonts.ready;
         }
 
-        const dataUrl = await htmlToImage.toPng(targetNode, {
-          pixelRatio: pixelRatio,
-          cacheBust: true,
-          style: {
-            transform: 'none',
-            margin: '0'
+        const canvas = await html2canvas(targetNode, {
+          scale: scaleFactor,
+          useCORS: true,
+          backgroundColor: null,
+          logging: false,
+          onclone: (clonedDoc) => {
+            const clonedScaleBox = clonedDoc.getElementById('preview-scale-box');
+            if (clonedScaleBox) {
+              clonedScaleBox.style.transform = 'none';
+            }
           }
         });
 
+        const dataUrl = canvas.toDataURL('image/png');
         const link = document.createElement('a');
-        link.download = `WordJoy_${state.theme}_${Date.now()}.png`;
+        link.download = `WordJoy_${state.style}_${Date.now()}.png`;
         link.href = dataUrl;
         document.body.appendChild(link);
         link.click();
         document.body.removeChild(link);
 
-        showToast(`已成功下載 ${pixelRatio}x 高解析度 PNG 圖卡！`);
+        showToast(`已成功下載 ${scaleFactor}x 高解析度 PNG 圖卡！`);
       } catch (err) {
-        console.error('匯出圖片發生錯誤:', err);
+        console.error('PNG 匯出錯誤:', err);
         showToast('匯出過程發生異常，請重試一次');
       } finally {
         btn.disabled = false;
@@ -1221,15 +1445,15 @@
       }
     }
 
-    function copyFormattedText() {
-      const subtitle = document.getElementById('subtitle-input').value.trim();
-      const mainText = document.getElementById('main-text').value.replace(/==/g, '').trim();
-      const author = document.getElementById('author-input').value.trim();
+    function copyPlainPost() {
+      const title = document.getElementById('title-input').value.trim();
+      const body = document.getElementById('body-input').value.replace(/==/g, '').trim();
+      const source = document.getElementById('source-input').value.trim();
 
       const parts = [];
-      if (subtitle) parts.push(`【${subtitle}】`);
-      if (mainText) parts.push(mainText);
-      if (author) parts.push(`—— ${author}`);
+      if (title) parts.push(`【${title}】`);
+      if (body) parts.push(body);
+      if (source) parts.push(`—— ${source}`);
 
       const temp = document.createElement('textarea');
       temp.value = parts.join('\n\n');
@@ -1238,14 +1462,46 @@
       document.execCommand('copy');
       document.body.removeChild(temp);
 
+      const labelEl = document.getElementById('copy-text-label');
+      if (labelEl) {
+        labelEl.textContent = '✓ 已複製純文字';
+        setTimeout(() => {
+          labelEl.textContent = '複製純文字貼文';
+        }, 2000);
+      }
       showToast('已複製純文字貼文內容！');
     }
 
-    function downloadSourceHTML() {
+    function downloadCleanHTML() {
       try {
         const docClone = document.documentElement.cloneNode(true);
-        // 移除僅供開發者下載原始碼的按鈕，讓下載後的 index.html 更清爽
-        docClone.querySelectorAll('[data-dev-only="true"]').forEach(el => el.remove());
+
+        const devToolbar = docClone.querySelector('#dev-toolbar');
+        if (devToolbar) {
+          devToolbar.setAttribute('style', 'display: none;');
+        }
+
+        const headerProBtn = docClone.querySelector('#header-pro-btn');
+        if (headerProBtn) {
+          headerProBtn.className = 'flex items-center gap-1.5 px-3 sm:px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all border border-amber-300 bg-amber-50 text-amber-950 hover:bg-amber-100 shadow-2xs';
+        }
+        const headerProLabel = docClone.querySelector('#header-pro-label');
+        if (headerProLabel) {
+          headerProLabel.textContent = '🎁 免費領取 Pro 解鎖碼';
+        }
+
+        const modal = docClone.querySelector('#unlock-modal');
+        if (modal) {
+          modal.classList.add('hidden');
+          modal.classList.remove('flex');
+        }
+
+        const card = docClone.querySelector('#capture-card');
+        if (card) {
+          card.innerHTML = '<!-- 由 JS 動態渲染 -->';
+          card.className = 'relative overflow-hidden select-none shadow-[0_24px_54px_-12px_rgba(0,0,0,0.24)]';
+          card.setAttribute('style', 'width: 380px; min-height: 475px;');
+        }
 
         const cleanHTML = '<!DOCTYPE html>\n' + docClone.outerHTML;
         const blob = new Blob([cleanHTML], { type: 'text/html;charset=utf-8' });
@@ -1259,30 +1515,30 @@
         document.body.removeChild(link);
         URL.revokeObjectURL(url);
 
-        showToast('已下載完整網頁檔 index.html，可直接上傳部署！');
+        showToast('已匯出正式版 index.html，可直接上傳至 GitHub Pages！');
       } catch (err) {
-        console.error('下載網頁檔失敗:', err);
-        showToast('下載網頁檔時發生異常，請重試');
+        console.error('匯出 index.html 失敗:', err);
+        showToast('匯出網頁檔失敗，請重試');
       }
     }
 
     // ==========================================
     // 7. 輕量提示氣泡 (Toast)
     // ==========================================
-    let toastTimeout = null;
-    function showToast(message) {
+    let toastTimer = null;
+    function showToast(msg) {
       const box = document.getElementById('toast-box');
-      const text = document.getElementById('toast-text');
-      text.textContent = message;
+      const text = document.getElementById('toast-message');
+      text.textContent = msg;
 
       box.classList.remove('opacity-0', 'translate-y-2');
       box.classList.add('opacity-100', 'translate-y-0');
 
-      clearTimeout(toastTimeout);
-      toastTimeout = setTimeout(() => {
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
         box.classList.remove('opacity-100', 'translate-y-0');
         box.classList.add('opacity-0', 'translate-y-2');
-      }, 2600);
+      }, 2800);
     }
   </script>
 </body>
