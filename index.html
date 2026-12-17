@@ -1132,7 +1132,6 @@
           <div class="flex-1 border border-[#DED5C3] p-5 sm:p-6 flex flex-col justify-between">
             <div class="flex items-center justify-between border-b border-[#E5DEC9] pb-2.5 mb-4">
               <span class="font-mono text-[10px] tracking-[0.15em] uppercase text-[#8C8270] truncate max-w-[215px]">${title || 'LITERARY EDITION'}</span>
-              <span class="font-mono text-[10px] text-[#8C8270] shrink-0">p. 01</span>
             </div>
             <div class="card-body-content my-auto py-2 font-serif text-[#24211C] space-y-4 tracking-wide" style="font-size: ${fontSize}px; line-height: ${lineHeight};">
               ${bodyHTML}
@@ -1351,7 +1350,9 @@
             <div>
               <div class="flex items-center justify-between gap-2 pb-3">
                 <span style="color: #2C2A29; font-size: 12px; font-variant-numeric: tabular-nums;" class="font-mono font-medium tracking-wider shrink-0">${todayFormatted}</span>
-                <span style="border: 1px solid rgba(214, 108, 116, 0.45); background: rgba(253, 242, 243, 0.75); color: #C84B55; border-radius: 6px; padding: 3px 10px; font-size: 11px; max-width: 55%;" class="font-sans font-medium truncate">${title || '日常手記'}</span>
+                <span style="border: 1px solid rgba(214, 108, 116, 0.45); background: rgba(253, 242, 243, 0.75); color: #C84B55; border-radius: 6px; padding: 3px 10px; font-size: 11px; max-width: 55%;" class="font-sans font-medium inline-flex items-center">
+                  <span class="truncate block">${title || '日常手記'}</span>
+                </span>
               </div>
               <div style="border-bottom: 1px solid rgba(0, 0, 0, 0.1);"></div>
             </div>
@@ -1382,8 +1383,227 @@
     }
 
     // ==========================================
-    // 6. 匯出高解析度 PNG (html2canvas)、純文字複製與匯出乾淨 index.html
+    // 6. 匯出高解析度 PNG (html2canvas 三階段像素對齊合成)、純文字複製與匯出乾淨 index.html
     // ==========================================
+    const HL_EXPORT_STYLES = {
+      book:     { bg: 'rgba(250, 214, 105, 0.72)', border: null,                      borderWidth: 0,   topRatio: 0.48,  heightRatio: 0.56, padX: 3,   radius: 2 },
+      dark:     { bg: 'rgba(251, 191, 36, 0.34)',  border: '#FBBF24',                 borderWidth: 1.5, topRatio: 0.50,  heightRatio: 0.56, padX: 3,   radius: 0 },
+      bullet:   { bg: 'rgba(246, 206, 162, 0.72)', border: 'rgba(217, 155, 102, 0.78)', borderWidth: 2, topRatio: -0.06, heightRatio: 1.14, padX: 3,   radius: 2 },
+      sticky:   { bg: 'rgba(251, 146, 60, 0.30)',  border: '#D97706',                 borderWidth: 2,   topRatio: -0.06, heightRatio: 1.14, padX: 4,   radius: 3 },
+      magazine: { bg: 'rgba(184, 93, 59, 0.24)',   border: '#B85D3B',                 borderWidth: 2,   topRatio: 0.50,  heightRatio: 0.56, padX: 3,   radius: 0 },
+      receipt:  { bg: 'rgba(255, 243, 56, 0.82)',  border: '#E5D100',                 borderWidth: 2,   topRatio: -0.06, heightRatio: 1.14, padX: 3,   radius: 2 },
+      letter:   { bg: 'rgba(184, 93, 59, 0.24)',   border: '#B85D3B',                 borderWidth: 1.5, topRatio: 0.54,  heightRatio: 0.52, padX: 3,   radius: 0 },
+      handgrid: { bg: 'rgba(245, 198, 105, 0.50)', border: '#C88A2E',                 borderWidth: 1.5, topRatio: 0.48,  heightRatio: 0.58, padX: 4,   radius: 2 },
+      japanese: { bg: 'rgba(244, 114, 128, 0.35)', border: '#E07A82',                 borderWidth: 2.5, topRatio: -0.04, heightRatio: 1.12, padX: 2.5, radius: 0 }
+    };
+
+    function fixExportTextClipping(clonedCard) {
+      if (!clonedCard) return;
+      const win = clonedCard.ownerDocument && clonedCard.ownerDocument.defaultView ? clonedCard.ownerDocument.defaultView : window;
+      const allEls = [clonedCard, ...Array.from(clonedCard.querySelectorAll('*'))];
+
+      allEls.forEach(el => {
+        if (!el || !el.style) return;
+        const cs = win.getComputedStyle(el);
+        const hasTruncateClass = el.classList && el.classList.contains('truncate');
+        const hasEllipsis = el.style.textOverflow === 'ellipsis' || cs.textOverflow === 'ellipsis';
+        const isClippedNowrap = (el.style.overflow === 'hidden' || cs.overflow === 'hidden') &&
+                                (el.style.whiteSpace === 'nowrap' || cs.whiteSpace === 'nowrap');
+
+        if (hasTruncateClass || hasEllipsis || isClippedNowrap) {
+          el.style.lineHeight = '1.65';
+          el.style.paddingTop = '4px';
+          el.style.paddingBottom = '9px';
+          el.style.marginTop = '-4px';
+          el.style.marginBottom = '-9px';
+          el.style.height = 'auto';
+          el.style.maxHeight = 'none';
+        }
+      });
+    }
+
+    function wipeCloneForInkMask(clonedCard) {
+      const svgs = clonedCard.querySelectorAll('svg');
+      svgs.forEach(svg => {
+        svg.style.setProperty('visibility', 'hidden', 'important');
+      });
+
+      const allNodes = [clonedCard, ...Array.from(clonedCard.querySelectorAll('*'))];
+      allNodes.forEach(el => {
+        if (!el || !el.style) return;
+        el.style.setProperty('background', 'none', 'important');
+        el.style.setProperty('background-color', 'transparent', 'important');
+        el.style.setProperty('background-image', 'none', 'important');
+        el.style.setProperty('border-color', 'transparent', 'important');
+        el.style.setProperty('box-shadow', 'none', 'important');
+        el.style.setProperty('filter', 'none', 'important');
+        el.style.setProperty('text-shadow', 'none', 'important');
+        el.style.setProperty('color', 'transparent', 'important');
+      });
+    }
+
+    function drawRoundedRect(ctx, x, y, w, h, r) {
+      const radius = Math.max(0, Math.min(r, w / 2, h / 2));
+      ctx.beginPath();
+      if (radius === 0) {
+        ctx.rect(x, y, w, h);
+      } else {
+        ctx.moveTo(x + radius, y);
+        ctx.lineTo(x + w - radius, y);
+        ctx.quadraticCurveTo(x + w, y, x + w, y + radius);
+        ctx.lineTo(x + w, y + h - radius);
+        ctx.quadraticCurveTo(x + w, y + h, x + w - radius, y + h);
+        ctx.lineTo(x + radius, y + h);
+        ctx.quadraticCurveTo(x, y + h, x, y + h - radius);
+        ctx.lineTo(x, y + radius);
+        ctx.quadraticCurveTo(x, y, x + radius, y);
+      }
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    function extractHighlightBoxes(maskCanvas, fontSizePx, scaleFactor) {
+      const W = maskCanvas.width;
+      const H = maskCanvas.height;
+      const ctx = maskCanvas.getContext('2d');
+      if (!ctx || W === 0 || H === 0) return [];
+
+      const data = ctx.getImageData(0, 0, W, H).data;
+      const alphaThreshold = 40;
+
+      // 1. 掃描垂直列，找出所有含墨跡的 y 區間
+      const rawRowBands = [];
+      let inBand = false;
+      let bandStart = 0;
+
+      for (let y = 0; y < H; y++) {
+        let hasInk = false;
+        const rowOffset = y * W * 4;
+        for (let x = 0; x < W; x++) {
+          if (data[rowOffset + x * 4 + 3] > alphaThreshold) {
+            hasInk = true;
+            break;
+          }
+        }
+        if (hasInk && !inBand) {
+          inBand = true;
+          bandStart = y;
+        } else if (!hasInk && inBand) {
+          inBand = false;
+          rawRowBands.push([bandStart, y - 1]);
+        }
+      }
+      if (inBand) {
+        rawRowBands.push([bandStart, H - 1]);
+      }
+      if (rawRowBands.length === 0) return [];
+
+      // 2. 合併同一行中筆畫分離的垂直區間
+      const rowMergeGap = Math.max(2, Math.round(fontSizePx * scaleFactor * 0.42));
+      const rowBands = [rawRowBands[0].slice()];
+      for (let i = 1; i < rawRowBands.length; i++) {
+        const prev = rowBands[rowBands.length - 1];
+        const curr = rawRowBands[i];
+        if (curr[0] - prev[1] < rowMergeGap) {
+          prev[1] = curr[1];
+        } else {
+          rowBands.push(curr.slice());
+        }
+      }
+
+      // 3. 在每一行垂直區間內掃描水平欄位，切分獨立螢光段並緊縮上下墨跡邊界
+      const colMergeGap = Math.max(2, Math.round(fontSizePx * scaleFactor * 0.72));
+      const segments = [];
+
+      rowBands.forEach(([bandY0, bandY1]) => {
+        const rawColBands = [];
+        let inCol = false;
+        let colStart = 0;
+
+        for (let x = 0; x < W; x++) {
+          let hasInk = false;
+          for (let y = bandY0; y <= bandY1; y++) {
+            if (data[(y * W + x) * 4 + 3] > alphaThreshold) {
+              hasInk = true;
+              break;
+            }
+          }
+          if (hasInk && !inCol) {
+            inCol = true;
+            colStart = x;
+          } else if (!hasInk && inCol) {
+            inCol = false;
+            rawColBands.push([colStart, x - 1]);
+          }
+        }
+        if (inCol) {
+          rawColBands.push([colStart, W - 1]);
+        }
+
+        if (rawColBands.length === 0) return;
+
+        const colBands = [rawColBands[0].slice()];
+        for (let i = 1; i < rawColBands.length; i++) {
+          const prev = colBands[colBands.length - 1];
+          const curr = rawColBands[i];
+          if (curr[0] - prev[1] < colMergeGap) {
+            prev[1] = curr[1];
+          } else {
+            colBands.push(curr.slice());
+          }
+        }
+
+        colBands.forEach(([x0, x1]) => {
+          let segY0 = bandY1;
+          let segY1 = bandY0;
+          let found = false;
+
+          for (let y = bandY0; y <= bandY1; y++) {
+            const rowOffset = y * W * 4;
+            for (let x = x0; x <= x1; x++) {
+              if (data[rowOffset + x * 4 + 3] > alphaThreshold) {
+                if (y < segY0) segY0 = y;
+                if (y > segY1) segY1 = y;
+                found = true;
+              }
+            }
+          }
+
+          if (found) {
+            segments.push({ x0, x1, y0: segY0, y1: segY1 });
+          }
+        });
+      });
+
+      if (segments.length === 0) return [];
+
+      // 4. 計算標準滿高行高，補償單獨標點符號（如 。 或 —）過扁的螢光條
+      const minFullH = fontSizePx * scaleFactor * 0.72;
+      const fullHeights = segments
+        .map(s => s.y1 - s.y0)
+        .filter(h => h >= minFullH)
+        .sort((a, b) => a - b);
+
+      let fullLineH = fontSizePx * scaleFactor * 0.90;
+      if (fullHeights.length > 0) {
+        const mid = Math.floor(fullHeights.length / 2);
+        fullLineH = fullHeights.length % 2 === 0
+          ? (fullHeights[mid - 1] + fullHeights[mid]) / 2
+          : fullHeights[mid];
+      }
+
+      return segments.map(s => {
+        const h = s.y1 - s.y0;
+        if (h < fullLineH * 0.65) {
+          const delta = fullLineH - h;
+          const newY0 = Math.max(0, Math.round(s.y0 - delta * 0.72));
+          const newY1 = Math.min(H - 1, Math.round(newY0 + fullLineH));
+          return { x0: s.x0, x1: s.x1, y0: newY0, y1: newY1 };
+        }
+        return s;
+      });
+    }
+
     function handlePrimaryAction() {
       const meta = STYLES[state.style] || { name: '精裝書頁風', isPro: false };
       if (meta.isPro && !state.isPro) {
@@ -1405,6 +1625,28 @@
 
       const scaleFactor = state.isPro ? 3 : 2;
       const originalText = btnText.textContent;
+      const baseOptions = {
+        scale: scaleFactor,
+        useCORS: true,
+        backgroundColor: null,
+        logging: false,
+        scrollX: 0,
+        scrollY: 0
+      };
+
+      const prepareClone = (clonedDoc) => {
+        const clonedScaleBox = clonedDoc.getElementById('preview-scale-box');
+        if (clonedScaleBox) {
+          clonedScaleBox.style.transition = 'none';
+          clonedScaleBox.style.transform = 'none';
+          void clonedScaleBox.offsetHeight;
+        }
+        const clonedCard = clonedDoc.getElementById('capture-card');
+        if (clonedCard) {
+          fixExportTextClipping(clonedCard);
+        }
+        return clonedCard;
+      };
 
       try {
         btn.disabled = true;
@@ -1414,20 +1656,118 @@
           await document.fonts.ready;
         }
 
-        const canvas = await html2canvas(targetNode, {
-          scale: scaleFactor,
-          useCORS: true,
-          backgroundColor: null,
-          logging: false,
-          onclone: (clonedDoc) => {
-            const clonedScaleBox = clonedDoc.getElementById('preview-scale-box');
-            if (clonedScaleBox) {
-              clonedScaleBox.style.transform = 'none';
-            }
-          }
-        });
+        const hasHighlights = Boolean(targetNode.querySelector('.card-body-content span[class*="hl-"]'));
+        let finalCanvas = null;
 
-        const dataUrl = canvas.toDataURL('image/png');
+        if (!hasHighlights) {
+          finalCanvas = await html2canvas(targetNode, {
+            ...baseOptions,
+            onclone: (clonedDoc) => {
+              prepareClone(clonedDoc);
+            }
+          });
+        } else {
+          // Pass 1：純底紙與裝飾圖層（保留所有背景、外框、頁首頁尾、SVG、膠帶與迴紋針，隱藏正文與舊 CSS 螢光筆）
+          const paperCanvas = await html2canvas(targetNode, {
+            ...baseOptions,
+            onclone: (clonedDoc) => {
+              const clonedCard = prepareClone(clonedDoc);
+              if (!clonedCard) return;
+              const bodyEl = clonedCard.querySelector('.card-body-content');
+              if (bodyEl) {
+                [bodyEl, ...Array.from(bodyEl.querySelectorAll('*'))].forEach(el => {
+                  el.style.setProperty('color', 'transparent', 'important');
+                });
+                bodyEl.querySelectorAll('[class*="hl-"]').forEach(sp => {
+                  sp.style.setProperty('background', 'none', 'important');
+                  sp.style.setProperty('border-color', 'transparent', 'important');
+                  sp.style.setProperty('box-shadow', 'none', 'important');
+                });
+              }
+            }
+          });
+
+          // Pass 2：螢光標記文字純黑遮罩圖層（供像素級邊界偵測）
+          let bodyFontSizePx = 17;
+          const maskCanvas = await html2canvas(targetNode, {
+            ...baseOptions,
+            onclone: (clonedDoc) => {
+              const clonedCard = prepareClone(clonedDoc);
+              if (!clonedCard) return;
+              const win = clonedDoc.defaultView || window;
+              const bodyEl = clonedCard.querySelector('.card-body-content');
+              if (bodyEl) {
+                const fs = parseFloat(win.getComputedStyle(bodyEl).fontSize);
+                if (!isNaN(fs) && fs > 0) bodyFontSizePx = fs;
+              }
+              wipeCloneForInkMask(clonedCard);
+              clonedCard.querySelectorAll('.card-body-content [class*="hl-"]').forEach(hl => {
+                hl.style.setProperty('color', '#000000', 'important');
+                hl.querySelectorAll('*').forEach(child => {
+                  child.style.setProperty('color', '#000000', 'important');
+                });
+              });
+            }
+          });
+
+          // Pass 3：純正文文字圖層（保留每個節點原始色彩，確保完全對齊）
+          const textCanvas = await html2canvas(targetNode, {
+            ...baseOptions,
+            onclone: (clonedDoc) => {
+              const clonedCard = prepareClone(clonedDoc);
+              if (!clonedCard) return;
+              const win = clonedDoc.defaultView || window;
+              const savedColors = [];
+              clonedCard.querySelectorAll('.card-body-content p').forEach(p => {
+                savedColors.push([p, win.getComputedStyle(p).color]);
+                p.querySelectorAll('*').forEach(desc => {
+                  savedColors.push([desc, win.getComputedStyle(desc).color]);
+                });
+              });
+              wipeCloneForInkMask(clonedCard);
+              savedColors.forEach(([el, color]) => {
+                if (color) {
+                  el.style.setProperty('color', color, 'important');
+                }
+              });
+            }
+          });
+
+          // 合成最終圖卡：底紙層 -> 像素精準對齊螢光條 -> 正文文字層
+          const W = paperCanvas.width;
+          const H = paperCanvas.height;
+          const outCanvas = document.createElement('canvas');
+          outCanvas.width = W;
+          outCanvas.height = H;
+          const ctx = outCanvas.getContext('2d');
+
+          ctx.drawImage(paperCanvas, 0, 0);
+
+          const hlStyle = HL_EXPORT_STYLES[state.style] || HL_EXPORT_STYLES.book;
+          const boxes = extractHighlightBoxes(maskCanvas, bodyFontSizePx, scaleFactor);
+
+          boxes.forEach(({ x0, x1, y0, y1 }) => {
+            const inkH = Math.max(1, y1 - y0);
+            const barX = x0 - hlStyle.padX * scaleFactor;
+            const barW = (x1 - x0) + hlStyle.padX * 2 * scaleFactor;
+            const barY = y0 + inkH * hlStyle.topRatio;
+            const barH = inkH * hlStyle.heightRatio;
+
+            ctx.fillStyle = hlStyle.bg;
+            drawRoundedRect(ctx, barX, barY, barW, barH, hlStyle.radius * scaleFactor);
+
+            if (hlStyle.border && hlStyle.borderWidth > 0) {
+              const bW = hlStyle.borderWidth * scaleFactor;
+              ctx.fillStyle = hlStyle.border;
+              ctx.fillRect(barX, barY + barH - bW, barW, bW);
+            }
+          });
+
+          ctx.drawImage(textCanvas, 0, 0);
+          finalCanvas = outCanvas;
+        }
+
+        const dataUrl = finalCanvas.toDataURL('image/png');
         const link = document.createElement('a');
         link.download = `WordJoy_${state.style}_${Date.now()}.png`;
         link.href = dataUrl;
@@ -1475,6 +1815,11 @@
     function downloadCleanHTML() {
       try {
         const docClone = document.documentElement.cloneNode(true);
+
+        // 移除可能意外殘留的探針節點與匯出圖層
+        const leftoverProbe = docClone.querySelector('#__wj_glyph_probe__');
+        if (leftoverProbe) leftoverProbe.remove();
+        docClone.querySelectorAll('[data-hl-layer]').forEach(el => el.remove());
 
         const devToolbar = docClone.querySelector('#dev-toolbar');
         if (devToolbar) {
